@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+bin/
+obj/
+tools/JpgToSearchablePdf/bench/pages/
+tools/JpgToSearchablePdf/bench/out/
+
+# Scans, transcripts and PDFs do not belong in this repository.
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.png
+*.pdf
+*-transcription/

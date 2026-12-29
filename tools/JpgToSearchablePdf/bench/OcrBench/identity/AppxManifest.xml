@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Gives the benchmark exe a package identity, which Windows requires before it grants the on-device AI models.
+  Registered unsigned from its build folder (needs Developer Mode):  Add-AppxPackage -Register AppxManifest.xml
+  Removed with:  Get-AppxPackage JpgToPdf.OcrBench | Remove-AppxPackage
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
+  IgnorableNamespaces="uap uap5 desktop4 rescap systemai">
+
+  <Identity Name="JpgToPdf.OcrBench" Publisher="CN=JpgToPdf Development" Version="1.0.0.0" ProcessorArchitecture="arm64" />
+
+  <Properties>
+    <DisplayName>OCR Bench (development)</DisplayName>
+    <PublisherDisplayName>JpgToPdf Development</PublisherDisplayName>
+    <Logo>logo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26226.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="OcrBench" Executable="OcrBench.exe" EntryPoint="Windows.FullTrustApplication"
+                 desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements DisplayName="OCR Bench (development)" Description="Scores OCR engines on test pages"
+                          BackgroundColor="transparent" Square150x150Logo="logo.png" Square44x44Logo="logo.png" AppListEntry="none" />
+      <Extensions>
+        <!-- Typing "ocrbench" in a terminal starts the exe with its package identity. -->
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="OcrBench.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias desktop4:Subsystem="console">
+            <uap5:ExecutionAlias Alias="ocrbench.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <systemai:Capability Name="systemAIModels" />
+  </Capabilities>
+</Package>
