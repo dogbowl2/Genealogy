@@ -1,0 +1,28 @@
+{
+  "surname": "Covenhart",
+  "exact": [
+    "Covenhart", "Covenheart", "Covenhard", "Covenhert", "Covenart", "Covinhart", "Covnhart",
+    "Cavenhart", "Convenhart", "Govenhart", "?ovenhart"
+  ],
+  "fragments": ["ovenhar", "venhart", "vinhart", "Covenh"],
+  "patterns": ["Coven\\w*", "Cov.nh?.rt", "C.v.nh.rt"],
+  "ordinary": ["covenant\\w*", "covens", "coventry\\w*"],
+  "review_only": ["cov", "covn", "coven", "covan"],
+  "balanced_review_only": [
+    "covenaut", "covenauts", "covenent", "covenents", "covenat", "covenamt", "covent"
+  ],
+  "reader": {
+    "model": "claude-sonnet-5.6",
+    "reasoning_effort": "high",
+    "concurrency": 20,
+    "fallback_requires_approval": true
+  },
+  "soundex": ["C156", "G156"],
+  "distance": 2,
+  "window": 60,
+  "first_names": ["Thomas", "Ann", "Anne", "Josiah", "Keziah", "Kesiah", "Obadiah", "Mary Ellen"],
+  "families": ["Ashlock", "Ashlocke", "Quillworth", "Thornbury", "Thornberry", "Field"],
+  "places": ["Alder Creek", "Stony Ford", "Kettle Hollow", "St Swithin Parish"],
+  "min_words": 5,
+  "min_letters": 2
+}

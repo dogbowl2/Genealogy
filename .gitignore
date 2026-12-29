@@ -5,6 +5,10 @@ obj/
 tools/JpgToSearchablePdf/bench/pages/
 tools/JpgToSearchablePdf/bench/out/
 
+# Your own surname profiles are private. Keep them outside this folder; this is a safety net.
+skills/genealogy-film-processor/profiles/*
+!skills/genealogy-film-processor/profiles/example.json
+
 # Scans, transcripts and PDFs do not belong in this repository.
 *.jpg
 *.jpeg
