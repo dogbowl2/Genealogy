@@ -38,6 +38,7 @@ class DeliverTests(unittest.TestCase):
         self.assertEqual(self.dest / "Order Book 1794.txt", txt)
         self.assertEqual(self.txt.read_text(encoding="utf-8"), txt.read_text(encoding="utf-8"))
         self.assertEqual({"Order Book 1794.pdf", "Order Book 1794.txt"}, {p.name for p in self.dest.iterdir()})
+        self.assertFalse((self.dest / "_delivering").exists())
 
     def test_refuses_when_page_counts_differ(self):
         self.txt.write_text("only one page\n", encoding="utf-8")
@@ -54,6 +55,19 @@ class DeliverTests(unittest.TestCase):
         self.assertEqual(1, len(backups))
         self.assertEqual("manual corrections\n", backups[0].read_text(encoding="utf-8"))
         self.assertEqual(self.txt.read_text(encoding="utf-8"), existing.read_text(encoding="utf-8"))
+
+    def test_counts_pages_in_a_real_pdf_when_pypdfium2_is_available(self):
+        try:
+            import pypdfium2  # noqa: F401
+            from PIL import Image
+        except ImportError:
+            self.skipTest("A real PDF page count needs Pillow and pypdfium2")
+        pages = [Image.new("RGB", (40, 40), color) for color in ("white", "gray")]
+        pages[0].save(self.pdf, save_all=True, append_images=pages[1:])
+        self.assertEqual(2, deliver.pdf_page_count(self.pdf))
+        deliver.deliver(self.pdf, self.txt, self.dest, "Book", False)
+        self.assertTrue((self.dest / "Book.pdf").is_file())
+        self.assertTrue((self.dest / "Book.txt").is_file())
 
     def test_refuses_to_replace_an_existing_pdf_without_force(self):
         self.dest.mkdir()

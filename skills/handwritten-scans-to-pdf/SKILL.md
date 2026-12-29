@@ -393,7 +393,8 @@ Do not assume a path. Then copy the finished PDF and `.txt` there with `deliver.
 - The script refuses to deliver unless the PDF page count equals the number of pages in the `.txt`
   (pages are separated by form feeds). Do not insert headers or page labels into the `.txt`.
 - Both files go into the top level of the destination folder, together. A downstream watcher only
-  notices top-level files, so do not put them in a subfolder.
+  notices top-level files, so do not put them in a subfolder. `deliver.py` copies both into a
+  subfolder first, then moves them to the top level one after the other.
 - If that folder already has a `.txt` of the same name, the script copies it into
   `<destination>\_backups\` before replacing it. Delivered transcripts may hold later manual
   corrections. Do not skip that backup, and do not weaken the existing `--force` rule for PDFs:

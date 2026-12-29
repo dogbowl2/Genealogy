@@ -396,6 +396,8 @@ Use the same `--label` as the build. The delivered `.pdf` and `.txt` share that
 descriptive base name. The script checks that the PDF page count equals the
 number of form-feed-separated pages in the `.txt`, writes both files at the top
 level of the destination folder, and does not add headers or page labels to the
-`.txt`. If a `.txt` of that name is already there, it is copied into
+`.txt`. It copies both into a subfolder first, then moves them to the top level
+one after the other, so a watcher sees the pair nearly together. If a `.txt` of
+that name is already there, it is copied into
 `<destination>\_backups\` first. Pass `--force` only when the user agrees to
 replace an existing destination PDF.

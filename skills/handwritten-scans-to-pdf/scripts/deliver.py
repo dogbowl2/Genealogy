@@ -10,10 +10,14 @@ added to the .txt.
 An existing destination .txt is copied into <destination>/_backups/ before it is replaced, because
 a delivered transcript may hold later manual corrections. An existing destination .pdf is refused
 unless --force, matching jpg2pdf.
+
+Both files are copied into a subfolder first, then moved to the top level one after the other, so a
+watcher that only notices top-level files sees the pair as nearly together as two renames allow.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import sys
@@ -29,8 +33,11 @@ def pdf_page_count(path: Path) -> int:
     except ImportError:
         pdfium = None
     if pdfium is not None:
-        with pdfium.PdfDocument(path) as document:
-            return len(document)
+        try:
+            with pdfium.PdfDocument(path) as document:
+                return len(document)
+        except Exception:
+            pass  # Fall back to counting page objects in the file.
     count = len(_PAGE_OBJECT.findall(path.read_bytes()))
     if count < 1:
         raise ValueError(f"Could not count pages in {path}")
@@ -84,8 +91,22 @@ def deliver(pdf: Path, txt: Path, destination: Path, name: str | None, force: bo
     if out_txt.exists():
         saved = backup_txt(out_txt, destination / "_backups")
         print(f"Backed up existing transcript to {saved}")
-    shutil.copy2(pdf, out_pdf)
-    shutil.copy2(txt, out_txt)
+    staging = destination / "_delivering"
+    staging.mkdir(parents=True, exist_ok=True)
+    staged_pdf = staging / f"{name}.pdf"
+    staged_txt = staging / f"{name}.txt"
+    try:
+        shutil.copy2(pdf, staged_pdf)
+        shutil.copy2(txt, staged_txt)
+        os.replace(staged_pdf, out_pdf)
+        os.replace(staged_txt, out_txt)
+    finally:
+        for leftover in (staged_pdf, staged_txt):
+            leftover.unlink(missing_ok=True)
+        try:
+            staging.rmdir()
+        except OSError:
+            pass
     return out_pdf, out_txt
 
 
