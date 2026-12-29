@@ -8,7 +8,7 @@ description: Find one family in a folder of FamilySearch film images and transcr
 
 Use `film.py` beside this file. It makes no AI requests. Use the sibling
 [handwritten-scans-to-pdf](../handwritten-scans-to-pdf/SKILL.md) skill for image
-inspection, preparation details, the reader workflow and placement checks.
+inspection, preparation details, the reading paths and placement checks.
 Keep both directories together: the scripts look for it in the same parent folder.
 Preserve original scans, raw text and all prior work.
 Never commit private outputs or install tools without permission. Keep chat updates
@@ -21,7 +21,7 @@ permission, so don't write, look for or suggest a bulk downloader; the user is r
 for the terms of the site the files came from.
 
 **Paid reading always needs one explicit yes from the user to the page list and the
-estimated credits together.** Preflight and review are free and need no approval. A request
+estimated cost together.** Preflight and review are free and need no approval. A request
 to process a film is not that yes.
 
 ## Make a surname profile (first use)
@@ -176,15 +176,16 @@ must keep every field of the example, including `reader`.
 
 Report material, ordering concerns, scan/TXT counts, missing and weak text, seed
 and neighbor counts, and the short review lists (point to the file for long lists).
-Give the cost of reading the selection beside the totals: selected scans times **12-22
-credits** with Sonnet at high effort (whole runs measured 11.8, about 16 and 21.8 per
-scan on different films), as a range, e.g. 100 scans = about 1,200-2,200 credits. A run
-of only a few scans costs about 25 each. No other model or effort has a measured figure
-here; say so if one is configured.
-**Stop. Ask once for approval of the page list and the estimated credits together.**
+Give the cost of reading the selection beside the totals. On GitHub Copilot, selected
+scans times **12-22 credits** with Sonnet at high effort (whole Copilot runs measured
+11.8, about 16 and 21.8 per scan on different films), as a range, e.g. 100 scans = about
+1,200-2,200 Copilot credits. A Copilot run of only a few scans costs about 25 each. No
+other agent, model or effort has a measured figure here; say so if one is configured, and
+do not invent a price.
+**Stop. Ask once for approval of the page list and the estimated cost together.**
 That one yes covers preparation and the whole reading run; no test pages are read first
 and there is no second question. Explain that selected scans and hints go to the model
-provider and readers use AI credits.
+provider and reading spends the user's paid model usage.
 Apply only requested changes, then show the revised totals and estimate
 and get the yes for those:
 
@@ -211,17 +212,17 @@ $readers = Join-Path $work "readers"
 
 This runs the existing `prepare.py` with the recorded `--order`, `--pages selected.txt`
 and correctly paired hints staged by JPG stem, then `status.py`. **Use `$readers`,
-not `$work`, as the handwriting workflow's `work`**. Inspect duplicate warnings,
+not `$work`, as the handwriting skill's work folder**. Inspect duplicate warnings,
 tile legibility and layout before continuing. If zero pages are approved, skip
 preparation and readers entirely. Never infer consent to read everything.
 
-Follow step 4 of the handwriting skill: use its existing
-`assets\transcribe-workflow.js` / `transcribe-handwritten-scans` registration
-instructions, not a new workflow. Check `status.py "$readers" --pending`.
+Follow step 4 of the handwriting skill: Path A if you have subagents, Path B if
+you do not, or Path C only when this session is GitHub Copilot with dynamic
+workflows. Do not invent a new workflow. Check `status.py "$readers" --pending`.
 Read the **frozen** `film.json` profile's `reader` settings. The example's
 settings are `claude-sonnet-5.6`, `high`, `concurrency: 20`,
-`fallback_requires_approval: true`. Before reading check the current Copilot
-model picker or available model list for the **exact** reader ID and effort.
+`fallback_requires_approval: true`. Before reading check the current agent's
+available model list for the **exact** reader ID and effort.
 If you cannot verify availability, stop and request confirmation. Do not probe
 availability by launching readers. Do not assume the profile is proof of access.
 
@@ -232,19 +233,27 @@ $context = "<record type, period, language, layout>"
 ```
 
 `--approved` records your confirmation that the user approved this page list, model and
-estimated credits; it is not permission by itself. If the selection, model or effort has
+estimated cost; it is not permission by itself. If the selection, model or effort has
 changed since that yes, ask again with the new estimate.
-**Use the returned JSON object unchanged as `args` for `run_dynamic_workflow`
-with name `transcribe-handwritten-scans`**. The CLI only emits and saves arguments.
-It appends the profile-specific exact-spelling instruction, and omits `pages` and
-`scans` so the workflow reads only pending selected manifest entries. Resume
-interruptions with the same command, never rerunning completed pages.
+The CLI only emits and saves arguments. It appends the profile-specific exact-spelling
+instruction, and omits `pages` and `scans` so reading covers only pending selected
+manifest entries. Resume interruptions with the same command, never rerunning completed
+pages.
 
-The workflow reads one scan alone, then works in configured waves. If that first scan
-fails, or returns almost nothing where its hint has plenty, the run stops there with an
-error and the other scans are not sent. Look at the scan and the error, tell the user,
-and run again (a new run, not a resumed one) once the cause is clear. If the same scan
-stops it twice, add the other pending page numbers to the arguments as `pages` and deal
+Use the returned JSON as the reading-run settings: `work` is the readers folder,
+`context`, `model`, `reasoningEffort` and `concurrency` come from the profile.
+Then follow the handwriting skill's Path A or Path B with those settings. Build
+prompts with `reader_prompt.py` against `$readers`.
+
+**Path C only — GitHub Copilot.** Use the returned JSON object unchanged as `args`
+for `run_dynamic_workflow` with name `transcribe-handwritten-scans`. Optionally
+generate prompts first with `reader_prompt.py --return-json`.
+
+Read one scan alone, then work in configured waves. If that first scan
+fails, or returns almost nothing where its hint has plenty, the run stops there
+and the other scans are not sent. Look at the scan and the error, tell the user,
+and run again once the cause is clear. If the same scan
+stops it twice, read the other pending page numbers and deal
 with that scan separately.
 
 Unavailable or failed model: stop, report it, and get explicit approval before
@@ -253,11 +262,11 @@ to `handoff`. This overrides reader settings only;
 it never rewrites frozen profiles. For older jobs missing `reader`, use that
 option with an approved current profile.
 
-Save each run's ID, usage and returned notes in a new private file under `$work`
+Save each run's usage and returned notes in a new private file under `$work`
 as it finishes, and report the actual cost against the estimate.
 
 **Check quality after the run, before section 4.** Run `status.py "$readers"` and
-investigate missing, blank or short results against the original. Then view a few read
+investigate missing, blank or short results against the original. Then open a few read
 pages, including a surname hit, a difficult page and one with figures, and compare their
 names and figures with the images. Tell the user what you checked and any misreadings;
 if they are widespread, stop and discuss before building. Back up suspect files and get
@@ -273,7 +282,7 @@ Include it in the same approval if it is agreed then.
 
 This picks three pending scans spread across the film (`pilot_size` in the profile's
 `reader` settings changes the number); `--pages 2,12,27` chooses that many yourself.
-Pass the JSON to the same workflow, repeat the command to finish an interrupted pilot,
+Use the JSON with the same reading path as the full run, repeat the command to finish an interrupted pilot,
 and compare the results with the images. Pilot scans cost about twice as much each
 as in a full run. Once a pilot is started, `full` waits until its pages are read, and
 refuses settings other than the pilot's unless the approved ones are passed with
@@ -290,9 +299,9 @@ refuses settings other than the pilot's unless the approved ones are passed with
 readers with their paired originals. Report spelling/count changes, reader-only
 and FamilySearch-only pages, missing/short readers and hits at the first/last
 page of each selected group. `boundaries` maps hits to adjacent unread pages.
-**Ask before adding pages.** Show the added pages including neighbors and their estimated credits;
+**Ask before adding pages.** Show the added pages including neighbors and their estimated cost;
 after approval run `select --add`, `prepare`, then the approved `handoff ... full`
-and pending-only workflow. Keep existing tiles and reader texts. `prepare` cuts again
+and the same pending-only reading path. Keep existing tiles and reader texts. `prepare` cuts again
 only unread pages whose tiles stop short of the page, and lists any page already read
 from such tiles: show the user that list, since its first or last lines may be missing.
 
@@ -369,11 +378,12 @@ line placement. Report any unverified results or missing tools explicitly.
 
 Report `combined-v1\film.pdf` and `film.txt`, pages, words, source counts,
 uncertain `[?]` readings, `[illegible]` and `[struck through: ...]` markers,
-damaged pages, search/placement findings and actual total credits. **Ask before
-deleting even the tiles.** Keep all raw text, hints, notes, selections, reports,
+damaged pages, search/placement findings and the actual total cost when the agent
+reports one. **Ask before deleting even the tiles.** Keep all raw text, hints, notes, selections, reports,
 manifest and PDF inputs for rebuilding.
 
-Readers use the handwriting skill's `transcribe-workflow.js`. They mark unread
+Readers follow the handwriting skill's reading paths and its
+`assets/transcription-rules.md`. They mark unread
 writing with `[illegible]` and readable struck-through text with
 `[struck through: ...]`, and still use `[?]` for uncertain readings. Those
 markers stay in the delivered `.txt`. Search and page-count checks do not treat

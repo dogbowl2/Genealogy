@@ -1,4 +1,5 @@
-// Copilot Dynamic Workflow definition for step 5 of the handwritten-scans-to-pdf skill.
+// Optional GitHub Copilot Dynamic Workflow for step 5 of the handwritten-scans-to-pdf skill.
+// Other agents use scripts/reader_prompt.py and assets/transcription-rules.md instead.
 // Author into the current session with:
 //   1. dynamic_workflows_manage({ operation: "guide" })
 //   2. dynamic_workflows_manage({ operation: "author", meta, run: <the run function expression below> })
@@ -162,7 +163,11 @@ As soon as you have finished, give your final answer as JSON with:
 - note: an empty string "" if nothing was unusual, or a brief note if something was unusual (name any word that recurs and where you chose between two spellings of a name).`;
 
   const save = async (s, result) => {
-    const text = result && typeof result.text === 'string' ? result.text.replace(/\r\n?/g, '\n').trim() : '';
+    const outPath = path.join(WORK, 'text2', `${s.stem}.txt`);
+    let text = result && typeof result.text === 'string' ? result.text.replace(/\r\n?/g, '\n').trim() : '';
+    if (!text && await exists(outPath)) {
+      text = (await fs.readFile(outPath, 'utf-8')).replace(/\r\n?/g, '\n').trim();
+    }
     const counts = {
       words_changed: (result && result.words_changed) || 0,
       printed_overruled: (result && result.printed_overruled) || 0,
@@ -170,7 +175,7 @@ As soon as you have finished, give your final answer as JSON with:
       note: (result && result.note) || '',
     };
     if (!text) return { stem: s.stem, written: false, lines: 0, ...counts };
-    await fs.writeFile(path.join(WORK, 'text2', `${s.stem}.txt`), text + '\n', 'utf-8');
+    await fs.writeFile(outPath, text + '\n', 'utf-8');
     return { stem: s.stem, written: true, lines: text.split('\n').filter((line) => line.trim()).length, ...counts };
   };
 
@@ -183,8 +188,11 @@ As soon as you have finished, give your final answer as JSON with:
       };
       if (model) options.model = model;
       if (effort) options.reasoningEffort = effort;
+      // Prefer a prompt written by reader_prompt.py; fall back to the inline prompt.
+      const shared = path.join(WORK, 'prompts2', `${s.stem}.txt`);
+      const prompt = (await exists(shared)) ? await fs.readFile(shared, 'utf-8') : buildPrompt(s);
       // Saved as each reader finishes, so an interrupted run keeps every finished scan.
-      return save(s, await ctx.agent(buildPrompt(s), options));
+      return save(s, await ctx.agent(prompt, options));
     })
   );
 

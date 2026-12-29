@@ -68,7 +68,7 @@ reading the same page found 90%, and most of the rest were mistakes in the trans
 
 For such material, have the pages transcribed by something that can read them and pass the result
 with `--transcripts`. The [handwritten-scans-to-pdf](../../skills/handwritten-scans-to-pdf/SKILL.md)
-skill in this repository does that with GitHub Copilot. Each transcript is UTF-8 text named after its image (`0001.jpg` -> `0001.txt`):
+skill in this repository does that with a vision-capable coding agent. Each transcript is UTF-8 text named after its image (`0001.jpg` -> `0001.txt`):
 
 - one manuscript line per line, in reading order;
 - for an open book, a line holding only `===RIGHT PAGE===` between the left and right pages;
