@@ -68,6 +68,15 @@ class SearchTests(unittest.TestCase):
                      "Coven=\n\nhart", "sold-\n- also"):
             self.assertEqual(join_breaks(kept), kept)
 
+    def test_markers_do_not_hide_a_struck_name_or_invent_one(self):
+        rows, summary = scan_texts(Search(PROFILE), [
+            (1, "a", "Covenhart [illegible] and [struck through: Covenhart] again"),
+            (2, "b", "[illegible] only"),
+        ])
+        self.assertEqual(summary["strong"], [1])
+        self.assertEqual(["Covenhart", "Covenhart"], [r[2] for r in rows if r[0] == 1 and r[4] == "strong"])
+        self.assertFalse(any(r[0] == 2 for r in rows))
+
     def test_confirmation_window_and_profile(self):
         search = Search(dict(PROFILE, surname="Example", exact=[], fragments=[], patterns=[]))
         rows, _, _ = search.search(1, "test", "Covenhart Example " + "word " * 59 + "St. Swithin Parish Thomas")

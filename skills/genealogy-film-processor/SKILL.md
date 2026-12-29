@@ -368,6 +368,36 @@ Check the boxes visually against the scans: a page hit alone does not verify
 line placement. Report any unverified results or missing tools explicitly.
 
 Report `combined-v1\film.pdf` and `film.txt`, pages, words, source counts,
-uncertain `[?]` readings, damaged pages, search/placement findings and actual
-total credits. **Ask before deleting even the tiles.** Keep all raw text, hints,
-notes, selections, reports, manifest and PDF inputs for rebuilding.
+uncertain `[?]` readings, `[illegible]` and `[struck through: ...]` markers,
+damaged pages, search/placement findings and actual total credits. **Ask before
+deleting even the tiles.** Keep all raw text, hints, notes, selections, reports,
+manifest and PDF inputs for rebuilding.
+
+Readers use the handwriting skill's `transcribe-workflow.js`. They mark unread
+writing with `[illegible]` and readable struck-through text with
+`[struck through: ...]`, and still use `[?]` for uncertain readings. Those
+markers stay in the delivered `.txt`. Search and page-count checks do not treat
+them as a failed transcript.
+
+## 5. Deliver the finished pair
+
+Ask the user for the destination folder (their "Source" folder, or whatever
+folder they name). Do not assume a path. Copy the finished PDF and `.txt` with
+the handwriting skill's `deliver.py`:
+
+Repeat the `$skill`, `$py` and `$work` assignments from section 1 first.
+
+```powershell
+$hand = Join-Path $skill "..\handwritten-scans-to-pdf"
+& $py (Join-Path $hand "scripts\deliver.py") "$work\combined-v1\film.pdf" "$work\combined-v1\film.txt" "<destination folder>" --name "<descriptive base name>"
+```
+
+Use the same `--label` as the build. The delivered `.pdf` and `.txt` share that
+descriptive base name. The script checks that the PDF page count equals the
+number of form-feed-separated pages in the `.txt`, writes both files at the top
+level of the destination folder, and does not add headers or page labels to the
+`.txt`. It copies both into a subfolder first, then moves them to the top level
+one after the other, so a watcher sees the pair nearly together. If a `.txt` of
+that name is already there, it is copied into
+`<destination>\_backups\` first. Pass `--force` only when the user agrees to
+replace an existing destination PDF.

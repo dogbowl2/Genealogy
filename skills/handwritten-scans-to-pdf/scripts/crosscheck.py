@@ -14,6 +14,9 @@ import sys
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from markers import without_unreadability
+
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’]*")
 CONTEXT = 5       # words taken on each side of the uncertain word
 MIN_SHARE = 0.6   # share of context words that must match to accept a location
@@ -22,7 +25,7 @@ MIN_SHARE = 0.6   # share of context words that must match to accept a location
 def tokens(text):
     """[(word, is_uncertain)] in order."""
     out = []
-    text = re.sub(r"[ \t.,;:]+\[\?\]", "[?]", text.replace("===RIGHT PAGE===", " "))
+    text = re.sub(r"[ \t.,;:]+\[\?\]", "[?]", without_unreadability(text))
     for match in WORD.finditer(text):
         out.append((match.group(0), text[match.end():match.end() + 3] == "[?]"))
     return out

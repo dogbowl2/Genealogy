@@ -57,6 +57,35 @@ front of quoted program paths, and quote every path: download folders often cont
 
 Find out what is in the folder before spending anything:
 
+- **If the user has a PDF rather than JPGs**, first render each page to a numbered JPEG in a new
+  folder, then treat that folder as the scan folder. The tool's Python has Pillow; `pypdfium2` is
+  the same package the film skill uses to open a PDF. Ask before installing it. Do not write the
+  JPEGs into the user's original folder:
+
+  ```powershell
+  & "<tool>\.venv\Scripts\python.exe" -c "import pypdfium2"
+  ```
+
+  If that fails, ask, then `& "<tool>\.venv\Scripts\python.exe" -m pip install pypdfium2`. Then,
+  with the real paths:
+
+  ```powershell
+  & "<tool>\.venv\Scripts\python.exe" -c @"
+  import pypdfium2 as pdfium
+  from pathlib import Path
+  pdf = pdfium.PdfDocument(r'<pdf file>')
+  out = Path(r'<scan folder>')
+  out.mkdir(parents=True, exist_ok=True)
+  width = len(str(len(pdf)))
+  for i in range(len(pdf)):
+      image = pdf[i].render(scale=300/72).to_pil().convert('RGB')
+      image.save(out / f'{i+1:0{width}d}.jpg', quality=90)
+  print(len(pdf), 'pages')
+  "@
+  ```
+
+  Check that the JPEG count equals the PDF page count and that a first, middle and last page look
+  right. Use `--order name` afterwards: the files are numbered.
 - Count the JPGs and view two or three (the `view` tool shows images). Is it handwriting at all?
   **Printed or typed pages** do not need readers: run
   `& "<tool>\jpg2pdf.cmd" "<scan folder>"` without `--transcripts` and finish.
@@ -298,6 +327,7 @@ It costs about as much as the first pass again, so quote that and get a yes.
    with each other on recurring names, and a name spelled two ways is found by only half of a
    search. Ignore ordinary word pairs; for real name variants, ask the user which spelling to
    keep (the edition's index is the usual tiebreaker) and apply it with `--replace OLD=NEW`.
+  `--replace` matches whole words or phrases only, so `Pinyear` does not change `Pinyearson`.
 
 Build from `text-final` in the next step when this pass was run.
 
@@ -350,6 +380,27 @@ familysearch or none) in a `sources.csv` so the report can say which pages came 
   verified. Offer to delete the work folder's `tiles` directory to free space, keeping `text`,
   which is the valuable part and lets the PDF be rebuilt without re-reading anything.
 
+### 8. Deliver the finished pair
+
+Ask the user for the destination folder (their "Source" folder, or whatever folder they name).
+Do not assume a path. Then copy the finished PDF and `.txt` there with `deliver.py`:
+
+```powershell
+& "<tool>\.venv\Scripts\python.exe" "<skill>\scripts\deliver.py" "<pdf>" "<txt>" "<destination folder>" --name "<descriptive base name>"
+```
+
+- Give `--name` a descriptive base name. The delivered `.pdf` and `.txt` share that name exactly.
+- The script refuses to deliver unless the PDF page count equals the number of pages in the `.txt`
+  (pages are separated by form feeds). Do not insert headers or page labels into the `.txt`.
+- Both files go into the top level of the destination folder, together. A downstream watcher only
+  notices top-level files, so do not put them in a subfolder. `deliver.py` copies both into a
+  subfolder first, then moves them to the top level one after the other.
+- If that folder already has a `.txt` of the same name, the script copies it into
+  `<destination>\_backups\` before replacing it. Delivered transcripts may hold later manual
+  corrections. Do not skip that backup, and do not weaken the existing `--force` rule for PDFs:
+  pass `--force` only when the user agrees to replace an existing destination PDF.
+- Leave the work-folder transcripts and the build outputs where they are.
+
 ## Transcript format
 
 Readers write this, and a person can correct a transcript by hand in the same format and rebuild
@@ -359,6 +410,11 @@ the PDF with step 6:
 - For an open book, a line holding only `===RIGHT PAGE===` between the left and right pages.
 - `[?]` directly after a word marks an uncertain reading. It stays in the `.txt` and is left out
   of the PDF's text layer, so searching for the name still finds it.
+- `[illegible]` marks writing that is present but cannot be read (torn, faded, covered or washed
+  out). It stays in the `.txt` and is left out of the PDF's text layer.
+- `[struck through: ...]` marks text that is struck through but still readable, with the struck
+  reading inside. It stays in the `.txt`. The PDF's text layer keeps the struck wording so it can
+  still be searched.
 - `[blank]` alone means the scan has no writing.
 
 ## Things that have gone wrong before

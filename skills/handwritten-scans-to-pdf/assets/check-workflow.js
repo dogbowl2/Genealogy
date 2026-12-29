@@ -136,7 +136,7 @@ ${s.layout === 'spread' ? SPREAD : SINGLE}
 
 2. A first transcription made from these same images, line by line (read it with the view tool):
 ${WORK}${SEP}text${SEP}${s.stem}.txt
-It is mostly right, but some surnames, place names and figures are misread, including some it shows no doubt about, and [?] marks words its reader was unsure of.
+It is mostly right, but some surnames, place names and figures are misread, including some it shows no doubt about. [?] marks words its reader was unsure of, [illegible] marks writing that could not be read, and [struck through: ...] marks struck-through text that could still be read.
 
 3. A printed edition's text for this stretch (read it with the view tool; it covers more than this scan, so find the part that matches):
 ${WORK}${SEP}printed${SEP}${s.stem}.txt
@@ -148,9 +148,9 @@ Method: go through the first transcription line by line against the images. Wher
 - If the image clearly shows something else, keep what the image shows.
 - Also fix anything else you see is wrong, and add any line or marginal note the first transcription missed.
 - Keep the manuscript's own spelling, capitalisation and abbreviations as written. Do not import the edition's bracketed notes, line breaks or layout.
-- Do not add text that is not visible in this scan, even if the edition has it: the edition runs on to other pages, and damaged or covered areas stay as they are.
+- Do not add text that is not visible in this scan, even if the edition has it: the edition runs on to other pages. Keep [illegible] where writing is still unreadable, and [struck through: ...] where struck-through text can still be read. If a previously illegible passage can now be read, replace the marker with the reading.
 
-Output format, same as the first transcription: one manuscript line per line, marginal notes at the start of the line they sit beside. Put [?] directly after a word only if you are still genuinely unsure after consulting both sources; remove the marker from words the sources have settled. No other brackets of your own and no commentary. A scan with no writing is the single line [blank].
+Output format, same as the first transcription: one manuscript line per line, marginal notes at the start of the line they sit beside. Put [?] directly after a word only if you are still genuinely unsure after consulting both sources; remove the marker from words the sources have settled. Use [illegible] and [struck through: ...] as in the first transcription. No other brackets of your own and no commentary. A scan with no writing is the single line [blank].
 
 Work only from the files named above; do not read or list anything else, do not search the web, and do not create or write any files.
 

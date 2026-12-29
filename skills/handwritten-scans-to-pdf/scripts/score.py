@@ -4,17 +4,21 @@ Usage: python score.py <reference.txt> <candidate.txt> [<candidate.txt> ...]
 
 Prints, for each candidate, the share of the reference's words it contains (order ignored) and the
 character error rate (edit distance over reference length, order-sensitive). Case, punctuation and
-markers such as [?] and ===RIGHT PAGE=== are ignored. A reference made by a person or another
-program has its own mistakes, so look at the disagreements, not only the numbers.
+markers such as [?], [illegible], [struck through: ...] and ===RIGHT PAGE=== are ignored.
+Struck-through wording still counts. A reference made by a person or another program has its own
+mistakes, so look at the disagreements, not only the numbers.
 """
+import os
 import re
 import sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from markers import for_matching
+
 
 def words(text):
-    text = text.replace("===RIGHT PAGE===", " ").replace("[?]", " ")
-    return re.findall(r"[a-z0-9]+", text.lower())
+    return re.findall(r"[a-z0-9]+", for_matching(text).lower())
 
 
 def edit_distance(a, b):

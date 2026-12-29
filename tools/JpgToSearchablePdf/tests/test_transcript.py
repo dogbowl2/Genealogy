@@ -44,6 +44,13 @@ class ParseTranscriptTests(unittest.TestCase):
     def test_uncertainty_markers_stay_out_of_the_searchable_text(self):
         self.assertEqual("Carter Tarrant for Cleaning", searchable("Carter Tarrant[?] for Cleaning"))
 
+    def test_illegible_markers_stay_out_of_the_searchable_text(self):
+        self.assertEqual("Carter for Cleaning", searchable("Carter [illegible] for Cleaning"))
+
+    def test_struck_through_wording_stays_in_the_searchable_text(self):
+        self.assertEqual("Carter Tarrant for Cleaning",
+                         searchable("Carter [struck through: Tarrant] for Cleaning"))
+
 
 class ApplyTranscriptTests(unittest.TestCase):
     def test_each_line_takes_the_box_of_the_engine_line_it_resembles(self):
@@ -145,6 +152,18 @@ class ConvertWithTranscriptsTests(unittest.TestCase):
         pdf = (self.folder / "out.pdf").read_bytes()
         self.assertIn(b"Tarrant".hex().encode(), pdf.lower())
         self.assertNotIn(b"[?]".hex().encode(), pdf.lower())
+
+    def test_the_text_file_keeps_illegible_and_struck_through_markers(self):
+        (self.transcripts / "1.txt").write_text(
+            "Tarrant[?]\n[illegible]\n[struck through: Burford]\n", encoding="utf-8")
+        self.run_convert(transcript_folder=self.transcripts)
+        text = (self.folder / "out.txt").read_text(encoding="utf-8")
+        self.assertIn("Tarrant[?]", text)
+        self.assertIn("[illegible]", text)
+        self.assertIn("[struck through: Burford]", text)
+        pdf = (self.folder / "out.pdf").read_bytes()
+        self.assertIn(b"Burford".hex().encode(), pdf.lower())
+        self.assertNotIn(b"[illegible]".hex().encode(), pdf.lower())
 
     def test_fails_when_the_transcript_folder_does_not_exist(self):
         with self.assertRaises(ConversionError):
