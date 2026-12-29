@@ -15,8 +15,9 @@ to find where the lines sit on the page so the text can be laid over the image.
 Any coding agent that can follow this `SKILL.md`, open images, and run shell commands can do the
 work. Use subagents when you have them, one scan at a time when you do not, or the optional
 GitHub Copilot dynamic workflows if that is the agent you are running. Transcription rules live
-in `assets/transcription-rules.md`; `scripts/reader_prompt.py` builds each reader's prompt from
-the prepared work folder.
+in `assets/transcription-rules.md`, including a short guide to old handwriting and the rules
+for handling scan images; `scripts/reader_prompt.py` builds each reader's prompt from the
+prepared work folder.
 
 The result is the user's scans, unchanged, in one PDF with an invisible searchable text layer,
 plus a `.txt` transcript with a form feed between pages.
@@ -95,6 +96,10 @@ Find out what is in the folder before spending anything:
 - Count the JPGs and open two or three as images. Is it handwriting at all?
   **Printed or typed pages** do not need readers: run
   `& "<tool>\jpg2pdf.cmd" "<scan folder>"` without `--transcripts` and finish.
+  Open the user's scans as they are. Do not upscale, restore, inpaint or retouch
+  them with generative tools: those can invent strokes and digits. Cropping,
+  rotating, straightening and contrast adjustments are allowed when they leave
+  the writing itself unchanged.
 - **Page order.** If the file names are numbered, name order is right. Downloads from
   FamilySearch and similar have random names; there, creation time usually follows the order the
   user saved them, so use `--order created`. Do not assume it: check page numbers on a handful of
@@ -153,6 +158,12 @@ byte-identical duplicates.
   automatic choice was wrong: re-run with `--layout single` or `--layout spread` after deleting
   the work folder's `tiles` directory. Text must be comfortably legible to you in a section; if it
   is not, a reader will not manage either, and the user should know before the run.
+- **Leave the sections as `prepare.py` wrote them.** That script already crops each scan into
+  overlapping sections, drops empty film border, and keeps the page's dark top and foot. Do not
+  replace those sections, or the user's scans, with generative upscaling, restoration, inpainting
+  or retouching. Cropping, rotating, straightening and contrast remain allowed. If a section is
+  still too faint to read after an ordinary contrast adjustment, tell the user rather than
+  generating a cleaner image.
 - **Hints.** The summary says how many scans have a machine transcript to use as a hint. They are
   copied to `<work>\hints`; the user's files are not touched. They are looked for in the scan
   folder by image name, or by the image's own ID when the image number differs (FamilySearch
@@ -304,6 +315,25 @@ before going on.
 Resume the same reading path (only missing transcripts) to fill gaps.
 Read the readers' notes: they flag damaged, covered or washed-out areas, which the user will want
 to know about.
+
+**Optional fresh second reading.** After that check, a disputed name or figure may be read again.
+This is optional. Ask before spending more paid usage. Use it for a name or number that is in
+doubt.
+
+The second reader must not see the first reading, the machine hint, a printed edition, or any
+expected name or spelling. Give only the scan image or the relevant section, and ask for that
+one name or figure as written.
+
+- **With subagents:** launch a new reader that has not seen the first transcript. Give it the
+  image path, the handwriting notes from `assets/transcription-rules.md`, and the same image
+  rules (no generative retouching). Ask it to return only that name or figure.
+- **Without subagents:** open the image again and read the disputed spot before looking at the
+  first transcript, the hint, or any expected spelling.
+
+If the two readings agree, keep that reading. If they differ, look at the image and keep the
+reading the handwriting supports. If the image still does not decide, keep one best reading and
+put `[?]` after it. If the writing cannot be read, use `[illegible]`. Do not invent a compromise
+spelling and do not add commentary. Write the settled reading into the existing transcript.
 
 ### 5. Optional second pass against a printed edition
 
@@ -469,7 +499,10 @@ the PDF with step 6:
   shift under you. Count the scans again just before step 6 and re-run `prepare.py` and the
   pending readers for any new ones.
 - **Sideways or upside-down scans.** Readers cope, but say so in `context` if the whole folder
-  is rotated.
+  is rotated. Rotating or straightening a scan is allowed. Generative upscaling, restoration,
+  inpainting or retouching is not: those can invent strokes and digits.
+- **A long s is s.** If a reader writes f for a long s, the transcript will not match a search
+  for the ordinary spelling. Readers are told to write ordinary s.
 - **Supplied transcripts are not ground truth.** One provided for a test page read "Grand my of
   Request" for "Grand Jury of Inquest" and "1838 Tithables" where the arithmetic on the page only
   balances with 838. Check disagreements against the image before calling a reader wrong.

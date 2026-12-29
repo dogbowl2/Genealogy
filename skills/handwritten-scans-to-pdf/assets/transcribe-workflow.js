@@ -142,6 +142,17 @@ Do not take from it any word you cannot see in the image, do not follow its line
 About the material: ${args.context}
 A few scans may be title cards, indexes, film leaders or blank.
 
+Old handwriting (recognition only; keep spelling and abbreviations as written; do not expand, modernise or annotate):
+- Long s: a tall stroke like f, sometimes with a short left tick, is s. Write ordinary s. Two long s letters are ss.
+- Doubled ff at the start of a word or name often stands for capital F (ffrancis). Read it as that capital. Keep the letters as written.
+- Raised letters usually mark an abbreviation (ye, yt, wm). ye, yt, ym and yn are often thorn forms of the, that, them and then. Keep the abbreviation as written.
+- 7ber, 8ber, 9ber and Xber are September, October, November and December. Keep the form on the page.
+- Capitals: T has a full crossbar; I and J often share one form. L and S can both be tall curves. F and T both have a top bar; F usually has a second bar lower down.
+- Count minims: i has one, n and u have two, m has three. u is usually rounded at the bottom.
+- Figures 1/7, 4/9 and 5/6 are often close. Read the strokes.
+
+Read the section images as they are. Do not upscale, restore, inpaint or retouch them with generative tools: those can invent strokes and digits. Cropping, rotating, straightening and contrast adjustments are allowed when they leave the writing itself unchanged. Do not replace a section with a generated image.
+
 Read these JPEG files with the view tool, in this order:
 ${s.tiles.map((t) => `- ${WORK}${SEP}tiles${SEP}${s.stem}${SEP}${t}`).join('\n')}
 

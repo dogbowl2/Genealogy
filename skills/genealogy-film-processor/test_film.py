@@ -136,6 +136,8 @@ class FilmTests(unittest.TestCase):
             full = json.loads(self.invoke(*args, "--approved"))
             self.assertEqual((full["model"], full["concurrency"]), ("test-model", 4))
             self.assertNotIn("pages", full)
+            self.assertIn("Transcribe every spelling of Covenhart and related surnames exactly as written.",
+                          full["context"])
             (text / (entries[0]["stem"] + ".txt")).write_text("first")
             self.assertEqual(json.loads(self.invoke(*args, "--approved")), full)
 

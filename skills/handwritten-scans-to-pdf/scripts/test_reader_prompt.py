@@ -36,8 +36,10 @@ class ReaderPromptTests(unittest.TestCase):
         prompt = reader_prompt.transcribe_prompt(str(work), reader_prompt.load_manifest(str(work))[0],
                                                  "Virginia court orders", "subagent")
         for phrase in ("===RIGHT PAGE===", "[illegible]", "[struck through:", "[?]", "[blank]",
-                       "diplomatic", "image is", "scan1.txt"):
+                       "diplomatic", "image is", "scan1.txt", "Long s", "ordinary s",
+                       "ffrancis", "7ber", "Xber", "minims", "generative"):
             self.assertIn(phrase, prompt)
+        self.assertIn("do not expand, modernise or annotate", prompt)
         for banned in ("view tool", "dynamic_workflows_manage", "run_dynamic_workflow", "`create`"):
             self.assertNotIn(banned, prompt)
         self.assertIn(str(work / "text" / "scan1.txt"), prompt)
@@ -54,12 +56,17 @@ class ReaderPromptTests(unittest.TestCase):
         self.assertIn("printed will book", prompt)
         self.assertIn(str(work / "text2" / "scan1.txt"), prompt)
         self.assertNotIn("view tool", prompt)
+        for phrase in ("Long s", "7ber", "ye, yt", "generative"):
+            self.assertIn(phrase, prompt)
 
     def test_write_pending_prompts_and_skip_finished(self):
         work = write_work(self.root)
         self.assertEqual(reader_prompt.main([str(work), "--context", "orders", "--write"]), 0)
         prompt_file = work / "prompts" / "scan1.txt"
         self.assertTrue(prompt_file.is_file())
+        written = prompt_file.read_text(encoding="utf-8")
+        self.assertIn("Long s", written)
+        self.assertIn("generative", written)
         (work / "text" / "scan1.txt").write_text("done\n", encoding="utf-8")
         self.assertEqual(reader_prompt.pending_scans(str(work), "transcribe"), [])
 
@@ -84,6 +91,18 @@ class ReaderPromptTests(unittest.TestCase):
             text = (root / name).read_text(encoding="utf-8")
             for marker in ("[?]", "[illegible]", "[struck through:", "[blank]", "===RIGHT PAGE==="):
                 self.assertIn(marker, text)
+            for phrase in ("Long s", "ordinary s", "ffrancis", "7ber", "Xber", "minims",
+                           "generative", "ye, yt"):
+                self.assertIn(phrase, text)
+
+    def test_shared_rules_cover_handwriting_and_image_safeguards(self):
+        rules = (Path(__file__).resolve().parents[1] / "assets" / "transcription-rules.md").read_text(
+            encoding="utf-8")
+        for phrase in ("Long s", "ordinary s", "Doubled ff", "7ber", "Xber", "ye, yt",
+                       "I, J and T", "L and S", "F and T", "Minims", "generative",
+                       "Cropping, rotating, straightening and contrast"):
+            self.assertIn(phrase, rules)
+        self.assertIn("Do not expand, modernise or annotate", rules)
 
     def test_check_first_accepts_blank_and_full_reading(self):
         work = write_work(self.root, hint=True)
