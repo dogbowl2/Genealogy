@@ -2,8 +2,10 @@
 
 A transcript is a plain UTF-8 text file with one manuscript line per line. For an open book, a
 line holding only ``===RIGHT PAGE===`` separates the left page's lines from the right page's.
-``[?]`` after a word marks an uncertain reading and ``[blank]`` alone marks a page with no text;
-neither goes into the PDF's text layer.
+``[?]`` after a word marks an uncertain reading, ``[illegible]`` marks writing that cannot be
+read, ``[struck through: ...]`` marks struck-through text that can still be read, and ``[blank]``
+alone marks a page with no text. The PDF's text layer leaves ``[?]`` and ``[illegible]`` out and
+keeps the struck-through wording; the ``.txt`` from ``--text`` keeps every marker.
 
 The engine's own reading of handwriting is poor but its line boxes are good, so each transcript
 line is matched to the engine line it most resembles, keeping both in reading order. A transcript
@@ -27,7 +29,9 @@ from .text import RecognizedLine, RecognizedPage, RecognizedWord
 
 RIGHT_PAGE_MARKER = "===RIGHT PAGE==="
 UNCERTAIN_MARKER = "[?]"
+ILLEGIBLE_MARKER = "[illegible]"
 BLANK_MARKER = "[blank]"
+_STRUCK = re.compile(r"\[struck through:\s*(.*?)\]", re.IGNORECASE | re.DOTALL)
 
 _MATCH_THRESHOLD = 0.3   # similarity (0..1) a pair of lines needs before matching them is worth it
 _BAND = 0.3              # how far, as a fraction of the page, a line may sit from its expected place
@@ -67,8 +71,14 @@ def parse_transcript(text: str) -> Transcript:
 
 
 def searchable(line: str) -> str:
-    """A transcript line as it goes into the text layer: without uncertainty markers."""
-    return " ".join(line.replace(UNCERTAIN_MARKER, " ").split())
+    """A transcript line as it goes into the text layer: without unreadability markers.
+
+    Struck-through wording stays searchable. ``[?]`` and ``[illegible]`` do not.
+    """
+    line = line.replace(UNCERTAIN_MARKER, " ")
+    line = re.sub(r"\[illegible\]", " ", line, flags=re.IGNORECASE)
+    line = _STRUCK.sub(r" \1 ", line)
+    return " ".join(line.split())
 
 
 Box = Tuple[float, float, float, float]  # left, top, right, bottom

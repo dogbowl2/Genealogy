@@ -17,13 +17,16 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from markers import for_matching
+
 MIN_PHRASES = 60      # fewer three-word phrases than this is too little text to place
 MIN_SHARE = 0.15      # share of a scan's phrases the best edition page must hold
 NEIGHBOUR_SHARE = 0.06
 
 
 def phrases(text):
-    words = re.findall(r"[a-z0-9]+", text.replace("[?]", "").lower())
+    words = re.findall(r"[a-z0-9]+", for_matching(text).lower())
     return set(zip(words, words[1:], words[2:]))
 
 

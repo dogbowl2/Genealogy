@@ -16,7 +16,8 @@ from pathlib import Path
 import placement
 import preflight
 from inventory import ROOT, SCRIPTS, clean, inventory, usable
-from search import HIT_COLUMNS, POLICIES, SELECTING, Search, join_breaks, join_hyphens, scan_texts
+from search import (HIT_COLUMNS, POLICIES, SELECTING, Search, _without_markers, join_breaks,
+                    join_hyphens, scan_texts)
 
 
 def read_json(path):
@@ -398,7 +399,7 @@ def verify(out, sources, copies, terms, decision):
         if decision:
             placement.check_final(document, decision)
         for p, name, source in sources:
-            original = copies.get(Path(name).stem + ".txt", "").replace("[?]", "")
+            original = _without_markers(copies.get(Path(name).stem + ".txt", ""))
             with closing(document[p-1]) as page:
                 textpage = page.get_textpage()
                 for term in terms:

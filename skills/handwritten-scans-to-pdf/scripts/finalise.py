@@ -8,8 +8,10 @@ transcripts whose size changed suspiciously, and lists pairs of similar capitali
 both occur several times: independent readers often spell one person two ways, which defeats
 searching. The pairs are candidates only; two real names can be similar.
 
---replace OLD=NEW replaces text in text-final after assembling (plain substring, case-sensitive).
-Pass it again on every later run, because text-final is rebuilt each time.
+--replace OLD=NEW replaces whole words or phrases in text-final after assembling (case-sensitive).
+A match is not part of a longer word: letters, digits and apostrophes count as word characters, so
+OLD may begin or end with other punctuation. Pass it again on every later run, because text-final
+is rebuilt each time.
 """
 import collections
 import difflib
@@ -19,6 +21,14 @@ import re
 import sys
 
 MARK = "===RIGHT PAGE==="
+# A neighbouring letter, digit or apostrophe means the match is inside a longer word.
+_WORDISH = r"[\w'’]"
+
+
+def replace_whole(text, old, new):
+    """Replace whole-word or whole-phrase occurrences of old with new. Returns (text, count)."""
+    pattern = re.compile(r"(?<!" + _WORDISH + r")" + re.escape(old) + r"(?!" + _WORDISH + r")")
+    return pattern.subn(new, text)
 
 
 def main(argv):
@@ -61,8 +71,8 @@ def main(argv):
             if b < 0.85 * a or b > 1.2 * a + 15 or (MARK in first and MARK not in final):
                 odd.append(scan["page"])
         for old, new in replacements:
-            replaced[old] += final.count(old)
-            final = final.replace(old, new)
+            final, count = replace_whole(final, old, new)
+            replaced[old] += count
         with open(os.path.join(out_dir, scan["stem"] + ".txt"), "w", encoding="utf-8", newline="\n") as handle:
             handle.write(final)
         before += len(first.split()); after += len(final.split())

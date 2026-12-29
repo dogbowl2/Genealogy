@@ -28,6 +28,21 @@ On Windows on ARM, pass an x64 Python: one of RapidOCR's dependencies has no ARM
 
 It works from any folder when given by its full path. Quote paths that contain spaces.
 
+The tool reads a folder of `.jpg` or `.jpeg` files. To start from an existing PDF, render each
+page to a numbered JPEG first. The tool's setup already installs Pillow. `pypdfium2` is the same
+package the film skill uses to open a PDF; install it into the tool environment if needed:
+
+```
+.venv\Scripts\python.exe -m pip install pypdfium2
+```
+
+```
+.venv\Scripts\python.exe -c "import pypdfium2 as pdfium; from pathlib import Path; pdf = pdfium.PdfDocument(r'C:\path\book.pdf'); out = Path(r'C:\path\book-pages'); out.mkdir(exist_ok=True); w = len(str(len(pdf))); [pdf[i].render(scale=300/72).to_pil().convert('RGB').save(out / f'{i+1:0{w}d}.jpg', quality=90) for i in range(len(pdf))]; print(len(pdf), 'pages')"
+```
+
+Then run `.\jpg2pdf.cmd` on that folder of JPEGs. Check that the JPEG count equals the PDF page
+count.
+
 | Option | Meaning |
 |---|---|
 | `-o`, `--output FILE` | PDF to write. Default: `<folder>\<folder name>.pdf` |
@@ -57,13 +72,15 @@ skill in this repository does that with GitHub Copilot. Each transcript is UTF-8
 
 - one manuscript line per line, in reading order;
 - for an open book, a line holding only `===RIGHT PAGE===` between the left and right pages;
-- `[?]` directly after a word marks an uncertain reading; `[blank]` alone marks a page with no text.
+- `[?]` directly after a word marks an uncertain reading; `[illegible]` marks writing that cannot
+  be read; `[struck through: ...]` marks struck-through text that can still be read; `[blank]`
+  alone marks a page with no text.
 
 The engine still runs, but only to find where the lines are. Each transcript line is matched to the
 engine line it most resembles and its words are spread along that line; a line the engine missed is
 placed between its matched neighbours. So a search hit lands on or next to the right line, not
-necessarily on the exact word. The PDF's text layer leaves the `[?]` markers out; the `.txt` file
-from `--text` keeps them.
+necessarily on the exact word. The PDF's text layer leaves the `[?]` and `[illegible]` markers
+out and keeps struck-through wording; the `.txt` file from `--text` keeps every marker.
 
 ### Running-text transcripts (FamilySearch full text)
 

@@ -150,8 +150,8 @@ Rules:
 - Work only from these images${s.hint ? ' and the one machine transcript named above' : ''}. Do not read or list any other file or folder, do not search the web, and do not create or write any files.
 - Transcribe diplomatically: keep original spelling, capitalisation and abbreviations; include numbers, column figures, page numbers and marginal notes (put a marginal note at the start of the line it sits beside). One manuscript line per output line.
 - Do not repeat lines that appear in two overlapping sections.
-- Give your single best reading of every word. Put [?] directly after a name or figure only when you are genuinely unsure of it. No other brackets of your own, no underscores for dash leaders, no commentary.
-- Do not invent text. Where part of a page is covered, torn or washed out, transcribe only what is visible. If the scan has no writing, the file holds the single line [blank].
+- Give your single best reading of every word. Put [?] directly after a name or figure only when you are genuinely unsure of it. Use [illegible] where writing is present but cannot be read (torn, faded, covered, washed out, or struck through and unreadable). Use [struck through: ...] for text that is struck through but still readable, putting the struck reading inside. Keep [?] for uncertain readings. No other brackets of your own, no underscores for dash leaders, no commentary.
+- Do not invent text. Where part of a page is covered, torn or washed out, transcribe what is visible and mark the unread part with [illegible]. If the scan has no writing, the file holds the single line [blank].
 
 As soon as you have finished reading, give your final answer as JSON with:
 - text: the whole transcription as plain text, lines separated by newline characters, in the file layout described above (it is saved to a file for you)

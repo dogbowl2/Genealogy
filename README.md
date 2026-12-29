@@ -80,7 +80,9 @@ of the words; the one built into Windows found 70.8%. This says nothing about ha
 
 ## What you need
 
-- Windows, and JPG images (`.jpg` or `.jpeg`).
+- Windows, and JPG images (`.jpg` or `.jpeg`). If you have a PDF instead, the handwriting skill
+  and the JpgToSearchablePdf README say how to render its pages to numbered JPEGs first, using
+  `pypdfium2` and Pillow.
 - [Python](https://www.python.org/downloads/windows/), 64-bit. Tested with version 3.12.
   If your PC has an ARM processor (many "Copilot+" laptops), choose the "Windows installer (64-bit)",
   not the ARM64 one.
@@ -200,8 +202,10 @@ Your own scans may fall outside this range. Prices and models change.
 ## Limits
 
 - **Names are the hard part.** The AI misreads some names, places and figures, sometimes without
-  marking any doubt. `[?]` in the text file marks readings it was unsure of. Always check the image
-  before you rely on a reading, and do not take a failed search as proof that a name is absent.
+  marking any doubt. `[?]` in the text file marks readings it was unsure of. `[illegible]` marks
+  writing that could not be read, and `[struck through: ...]` marks struck-through text that could
+  still be read. Always check the image before you rely on a reading, and do not take a failed
+  search as proof that a name is absent.
 - **A search hit on handwriting usually lands on or near the right line,** not necessarily on the exact
   word, and sometimes on the wrong line.
 - **genealogy-film-processor can miss pages.** It searches FamilySearch's rough transcripts, and a

@@ -40,6 +40,13 @@ def near(word, target, limit):
     return previous[-1] <= limit
 
 
+def _without_markers(text):
+    """Keep struck-through wording; drop [?], [illegible] and the page separator."""
+    text = text.replace("===RIGHT PAGE===", " ").replace("[?]", "")
+    text = re.sub(r"\[illegible\]", " ", text, flags=re.I)
+    return re.sub(r"\[struck through:\s*(.*?)\]", r" \1 ", text, flags=re.I | re.S)
+
+
 def join_breaks(text):
     """Rejoin words split at a line end by a hyphen or "=", which may be repeated on the next line."""
     return re.sub(r"(?<=[A-Za-z])[-=\u00ad\u2010][ \t]*\r?\n[ \t]*[-=\u00ad\u2010]?(?=[a-z])", "", text)
@@ -98,7 +105,7 @@ class Search:
         return None
 
     def search(self, page, filename, text):
-        text = join_breaks(text.replace("===RIGHT PAGE===", " ").replace("[?]", ""))
+        text = join_breaks(_without_markers(text))
         tokens = []
         for token in re.findall(r"\??[a-z]+(?:['\u2019]s)?|\d+", text, flags=re.I):
             # Recognize splits even when the download flattened a line-end hyphen.
