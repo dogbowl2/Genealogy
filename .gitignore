@@ -17,3 +17,11 @@ skills/genealogy-film-processor/profiles/*
 *.png
 *.pdf
 *-transcription/
+
+# Keys, caches and private research notes stay on the user's computer.
+.env
+.cache/
+.genealogy-private/
+claim-list.jsonl
+living-people.json
+

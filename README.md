@@ -1,6 +1,10 @@
 # Genealogy tools
 
-Turn a folder of scanned records into one PDF you can search by name.
+Turn a folder of scanned records into one PDF you can search by name, and search online primary sources without bypassing archive rules.
+
+There are two kinds of work. Which you need depends on what you have:
+
+## Handwriting and local scans
 
 There are three pieces. Which you need depends on what you have:
 
@@ -22,6 +26,33 @@ There are three pieces. Which you need depends on what you have:
   misspellings, and lists the pages worth reading. You choose the pages; the AI reads only those.
   Every page goes into one searchable PDF: the AI's text where it read, FamilySearch's text
   elsewhere.
+
+## Online primary-source research
+
+These pieces help an agent look for records that are already online. They work with any capable coding agent. They are not tied to GitHub Copilot. On Windows use `python`; on Unix use `python3`.
+
+| What you need | What to use |
+|---|---|
+| Ready-made search links, and whether a program may search an archive | The [genealogy-search-links](skills/genealogy-search-links) skill |
+| Library of Congress maps, books, directories and newspapers, without bypassing blocks | The [library-of-congress-ethical-access](skills/library-of-congress-ethical-access) skill |
+| NARA, GovInfo, NYPL and Europeana | `python tools/archive_apis.py` |
+| A claim tied to the exact words of a transcript | `python tools/claims.py` |
+| Whether two records name the same person | `python tools/same_person.py` |
+| A family tree file, with living people hidden | The [family-tree-file](skills/family-tree-file) skill and `python tools/tree_file.py` |
+
+**Archive search links.** The skill carries search links for more than 60 archives and a register of about 200. Ask `who` before any automated search. If the register says a person must search, give the person the link. Never search FamilySearch, Ancestry, Find a Grave and the other closed sites yourself.
+
+**Official archive access.** Prefer the Library of Congress channels that need no permit. Direct `www.loc.gov` requests wait for an allowlisted `LOC_USER_AGENT`. NARA, GovInfo, NYPL and Europeana keys come from the user's environment. The clients pace requests, trip a circuit breaker on HTTP 403 or 429, and never bypass a CAPTCHA, login or paywall. A refusal is never written down as "not found". Name it with `python tools/refusals.py`.
+
+**Evidence checks.** `claims.py` keeps each claim with the exact words of its source and checks that those words are in the transcript. It understands this repository's transcripts: a form feed between pages, `[?]` after an uncertain word, `[blank]`, and also `[illegible]` and `[struck through: ...]`. `same_person.py` scores two records. A matching name is not an identity. An unsure reading gives no points.
+
+**Family trees.** Never open a `.ged` file yourself. `tree_file.py` checks, searches and compares it, and living people stay hidden. `check` also runs extra GEDCOM checks the vendored validator does not cover: tag structure, repeated events and links, link reciprocity, burial order, disconnected people, events after death, softer chronology warnings, and broader duplicate candidates. `living.py` holds the living-person rule and can scan files you want to share.
+
+API keys must come from the user's environment or a git-ignored `.env`. This repository includes no secrets.
+
+These pieces are adapted from [ethical-genealogy-agent-kit](https://github.com/starl3xx/ethical-genealogy-agent-kit) (MIT, Copyright (c) 2026 starl3xx), commit `c666fed72ecbee58af05011a7f2ddad860cf9dae`. See [CITATIONS.md](CITATIONS.md). The coordinator, human desk, setup app and UI charts of that kit are not included.
+
+`genealogy-film-processor` is unchanged. It still reads only local files the user already has, and it downloads nothing.
 
 ## Accuracy
 
@@ -252,6 +283,9 @@ images from them.
 
 ## Licence
 
-[MIT](LICENSE). Setup downloads other people's software, which is not part of this repository and has
+[MIT](LICENSE). Setup of JpgToSearchablePdf downloads other people's software, which is not part of this repository and has
 its own licences: RapidOCR and its recognition models (Apache 2.0), ONNX Runtime (MIT), Pillow
 (MIT-CMU), and the packages those depend on.
+
+The online-research pieces keep the MIT notice of starl3xx and the notices of the third-party
+material they carry. See [CITATIONS.md](CITATIONS.md).

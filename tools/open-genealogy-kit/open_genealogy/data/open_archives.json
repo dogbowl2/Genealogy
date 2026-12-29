@@ -1,0 +1,2022 @@
+{
+  "catalog_version": "0.4.0",
+  "verified_date": "2026-12-24",
+  "description": "Curated catalog of genealogy archives, datasets and directories with terms of use, caching, rate-limit and automation flags. Five are paid sites (tier D).",
+  "archives": [
+    {
+      "id": "loc_chronicling_america",
+      "name": "Library of Congress — Chronicling America Historic Newspapers",
+      "region": "US",
+      "tier": "A+",
+      "categories": [
+        "newspapers",
+        "historical",
+        "obituaries"
+      ],
+      "access_mode": "api",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.loc.gov/collections/chronicling-america/",
+      "api_base_url": "https://www.loc.gov/collections/chronicling-america/",
+      "docs_url": "https://www.loc.gov/apis/json-and-yaml/working-within-limits/",
+      "search_url_template": "https://www.loc.gov/collections/chronicling-america/?q={given_name}+{surname}",
+      "allowed_hosts": [
+        "www.loc.gov",
+        "loc.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "preserve_item_level_rights",
+      "license_tos": "Open JSON/YAML API without a key. The Library asks programs to stay at 10 requests/min in total (loc.gov/legal) and blocks a client for an hour above 20/min; bulk OCR 10 requests per 10 min. The Library believes the newspapers are in the public domain or have no known copyright restrictions; issues less than 95 years old may contain copyrighted third-party material (preserve item-level rights)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "preserve_item_level_rights"
+    },
+    {
+      "id": "open_archives_nl",
+      "name": "Open Archives / Open Archieven (Netherlands & International)",
+      "region": "NL",
+      "tier": "A+",
+      "categories": [
+        "vital",
+        "census",
+        "church",
+        "population_registers",
+        "historical"
+      ],
+      "access_mode": "api",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.openarchieven.nl/",
+      "api_base_url": "https://api.openarchieven.nl/1.1/records/search.json",
+      "docs_url": "https://www.openarchieven.nl/api/docs/",
+      "search_url_template": "https://www.openarchieven.nl/search.php?name={given_name}+{surname}",
+      "allowed_hosts": [
+        "api.openarchieven.nl",
+        "www.openarchieven.nl"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 20,
+      "cache_policy": "per_dataset_rights_no_cc0_on_third_party_images",
+      "license_tos": "Open JSON + OAI-PMH API (4 requests/s per IP address). Licences differ per dataset (mostly CC0 1.0, some CC BY-SA 4.0) — do NOT propagate them to linked third-party images; robots.txt allows search and AI input, not AI training",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "per_dataset_rights_no_cc0_on_third_party_images"
+    },
+    {
+      "id": "nara_catalog_s3_bulk",
+      "name": "U.S. National Archives (NARA) Catalog Bulk Dataset (AWS S3)",
+      "region": "US",
+      "tier": "A+",
+      "categories": [
+        "census",
+        "military",
+        "immigration",
+        "dawes_roll",
+        "land",
+        "archival"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.archives.gov/developer/national-archives-catalog-dataset",
+      "api_base_url": null,
+      "docs_url": "https://registry.opendata.aws/nara-national-archives-catalog/",
+      "search_url_template": "https://catalog.archives.gov/search?q={given_name}%20{surname}",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "catalog.archives.gov"
+      ],
+      "auth": "none_s3_no_sign_request",
+      "rate_limit_rpm": 20,
+      "cache_policy": "public_domain_bulk_s3",
+      "license_tos": "US Government work; biannual bulk dataset via AWS Open Data S3 (--no-sign-request). Some descriptions point to donated or restricted material: check each record's use restriction",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "public_domain_bulk_s3"
+    },
+    {
+      "id": "nara_1950_census_s3_bulk",
+      "name": "U.S. National Archives (NARA) 1950 Census Bulk Dataset (AWS S3)",
+      "region": "US",
+      "tier": "A+",
+      "categories": [
+        "census"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.archives.gov/research/census/1950",
+      "api_base_url": null,
+      "docs_url": "https://registry.opendata.aws/nara-1950-census/",
+      "search_url_template": "https://1950census.archives.gov/search/?name={given_name}%20{surname}",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "1950census.archives.gov"
+      ],
+      "auth": "none_s3_no_sign_request",
+      "rate_limit_rpm": 20,
+      "cache_policy": "public_domain_bulk_s3",
+      "license_tos": "US Government work; static bulk dataset via AWS Open Data S3 (--no-sign-request)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "public_domain_bulk_s3"
+    },
+    {
+      "id": "riksarkivet_sweden",
+      "name": "Riksarkivet — National Archives of Sweden (OAI-PMH / IIIF)",
+      "region": "SE",
+      "tier": "A+",
+      "categories": [
+        "church",
+        "census",
+        "archival",
+        "historical"
+      ],
+      "access_mode": "oai_pmh_iiif",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://sok.riksarkivet.se/",
+      "api_base_url": "https://oai-pmh.riksarkivet.se/OAI",
+      "docs_url": "https://github.com/Riksarkivet/dataplattform/wiki",
+      "search_url_template": "https://sok.riksarkivet.se/fritext?Sokord={given_name}+{surname}",
+      "allowed_hosts": [
+        "oai-pmh.riksarkivet.se",
+        "sok.riksarkivet.se"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 20,
+      "cache_policy": "preserve_item_level_rights",
+      "license_tos": "OAI-PMH, IIIF, beta REST full-text, RDF, no key. Catalogue metadata mainly CC0 1.0, digitised records mostly Public Domain Mark 1.0, exceptions carry other CC licences (sok.riksarkivet.se/data-api/api/anvandarvillkor-api); heavy clients may be blocked",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "preserve_item_level_rights"
+    },
+    {
+      "id": "nara_catalog",
+      "name": "U.S. National Archives (NARA) Catalog API v2",
+      "region": "US",
+      "tier": "A",
+      "categories": [
+        "census",
+        "military",
+        "immigration",
+        "dawes_roll",
+        "land",
+        "archival"
+      ],
+      "access_mode": "api",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://catalog.archives.gov/",
+      "api_base_url": "https://catalog.archives.gov/api/v2/records/search",
+      "docs_url": "https://www.archives.gov/research/catalog/help/api",
+      "search_url_template": "https://catalog.archives.gov/search?q={given_name}%20{surname}",
+      "allowed_hosts": [
+        "catalog.archives.gov"
+      ],
+      "auth": "api_key_required",
+      "rate_limit_rpm": 20,
+      "cache_policy": "terms_between_user_and_nara",
+      "license_tos": "API key required; default limit 10,000 queries a month per key. NARA's terms for the Catalog API (archives.gov/research/catalog/help/api, read 2026-12-26) say: \"Please do not cache or store any content returned by the API.\" They are an agreement between each holder of an API key and NARA. For all public Catalog data NARA points to its bulk dataset on AWS S3. Notice that the terms ask for: \"This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.\"",
+      "verified_date": "2026-12-26",
+      "automation_decision": "live-only",
+      "licence_scope": "terms_between_user_and_nara"
+    },
+    {
+      "id": "wikitree_api",
+      "name": "WikiTree Public Collaborative Tree API",
+      "region": "GLOBAL",
+      "tier": "A",
+      "categories": [
+        "trees",
+        "profiles",
+        "biography"
+      ],
+      "access_mode": "api",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.wikitree.com/",
+      "api_base_url": "https://api.wikitree.com/api.php",
+      "docs_url": "https://github.com/wikitree/wikitree-api",
+      "search_url_template": "https://www.wikitree.com/wiki/Special:SearchPerson?wpLast={surname}&wpFirst={given_name}",
+      "allowed_hosts": [
+        "api.wikitree.com",
+        "www.wikitree.com"
+      ],
+      "auth": "none_for_public_profiles",
+      "rate_limit_rpm": 20,
+      "cache_policy": "no_redistribution_claim",
+      "license_tos": "Public profiles API; pass appId to avoid strict rate limits. Site terms: personal, non-commercial use; no automated system that is faster than a person with a browser; no copying of a substantial part. Do NOT claim an open-data redistribution license",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "no_redistribution_claim"
+    },
+    {
+      "id": "wikidata_entities",
+      "name": "Wikidata Historical Entities API",
+      "region": "GLOBAL",
+      "tier": "A+",
+      "categories": [
+        "biography",
+        "places",
+        "historical"
+      ],
+      "access_mode": "api",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.wikidata.org/",
+      "api_base_url": "https://www.wikidata.org/w/api.php",
+      "docs_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "search_url_template": "https://www.wikidata.org/w/index.php?search={given_name}+{surname}",
+      "allowed_hosts": [
+        "www.wikidata.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 30,
+      "cache_policy": "cc0_public_domain",
+      "license_tos": "CC0 1.0 Public Domain Dedication",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "cc0_public_domain"
+    },
+    {
+      "id": "uk_tna_discovery",
+      "name": "UK National Archives — Discovery API",
+      "region": "UK",
+      "tier": "A",
+      "categories": [
+        "archival",
+        "military",
+        "probate",
+        "immigration",
+        "historical"
+      ],
+      "access_mode": "api_terms_controlled",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://discovery.nationalarchives.gov.uk/",
+      "api_base_url": "https://discovery.nationalarchives.gov.uk/API/search/v1/records",
+      "docs_url": "https://www.nationalarchives.gov.uk/terms-and-conditions/discovery-for-developers-about-the-application-programming-interface-api/",
+      "search_url_template": "https://discovery.nationalarchives.gov.uk/results/r?_q={given_name}+{surname}",
+      "allowed_hosts": [
+        "discovery.nationalarchives.gov.uk"
+      ],
+      "auth": "register_source_ip_email",
+      "rate_limit_rpm": 30,
+      "cache_policy": "no_cache_live_only",
+      "license_tos": "XML/JSON API <=3,000 calls/day & <=1 req/s; email source IP to TNA; live-only NO caching/storing API responses",
+      "verified_date": "2026-12-25",
+      "automation_decision": "live-only",
+      "licence_scope": "no_cache_live_only"
+    },
+    {
+      "id": "trove_australia",
+      "name": "National Library of Australia — Trove API & Newspapers",
+      "region": "AU",
+      "tier": "A",
+      "categories": [
+        "newspapers",
+        "historical",
+        "obituaries"
+      ],
+      "access_mode": "web_search_url",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://trove.nla.gov.au/",
+      "api_base_url": "https://api.trove.nla.gov.au/v3/result",
+      "docs_url": "https://trove.nla.gov.au/about/create-something/using-the-api/what-is-the-trove-api",
+      "search_url_template": "https://trove.nla.gov.au/search/category/newspapers?keyword={given_name}+{surname}",
+      "allowed_hosts": [
+        "trove.nla.gov.au",
+        "api.trove.nla.gov.au"
+      ],
+      "auth": "api_key_required",
+      "rate_limit_rpm": 15,
+      "cache_policy": "max_30d_noncommercial",
+      "license_tos": "API key required; answers must be fetched and shown in real time (cache at most 30 days, only for offline use or speed); user contributions CC BY-NC-SA; commercial use needs the library's explicit permission; name the source, link to it and to Trove",
+      "verified_date": "2026-12-24",
+      "automation_decision": "live-only",
+      "licence_scope": "max_30d_noncommercial"
+    },
+    {
+      "id": "nara_castle_garden_passengers",
+      "name": "NARA Castle Garden Ship Passenger Records (1820–1912, NAID 229630476)",
+      "region": "US",
+      "tier": "A-",
+      "categories": [
+        "immigration",
+        "passenger_lists"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "homepage": "https://www.archives.gov/research/genealogy/electronic-records",
+      "api_base_url": null,
+      "docs_url": "https://aad.archives.gov/aad/series-description.jsp?s=5218",
+      "search_url_template": "https://aad.archives.gov/aad/series-description.jsp?s=5218",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "catalog.archives.gov",
+        "aad.archives.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 15,
+      "cache_policy": "donated_collection_unrestricted",
+      "license_tos": "Donated collection of the Castle Garden Immigration Center, not US Government records; NARA lists access and use as unrestricted. About 11 million passengers, 1820-1912. Bulk files in the NARA Catalog (NAID 229630476); search by name on the AAD page",
+      "verified_date": "2026-12-25",
+      "automation_decision": "allow",
+      "licence_scope": "donated_collection_unrestricted"
+    },
+    {
+      "id": "nara_numident_1936_2007",
+      "name": "NARA Social Security NUMIDENT Records (1936–2007, NAID 12004494)",
+      "region": "US",
+      "tier": "A-",
+      "categories": [
+        "vital",
+        "deaths",
+        "social_security"
+      ],
+      "access_mode": "web_search_url",
+      "status": "verified_active",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.archives.gov/research/genealogy/electronic-records",
+      "api_base_url": null,
+      "docs_url": "https://www.archives.gov/research/genealogy/electronic-records",
+      "search_url_template": "https://aad.archives.gov/aad/series-description.jsp?s=5057",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "aad.archives.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Official index search only (60 files, verified deaths or >110 by 2007-12-31); NOT bulk-downloadable",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "nai_1926_census_ireland",
+      "name": "National Archives of Ireland — 1926 Census",
+      "region": "IE",
+      "tier": "A",
+      "categories": [
+        "census"
+      ],
+      "access_mode": "web_search_url",
+      "status": "verified_active",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://nationalarchives.ie/search-the-1926-census-2/",
+      "api_base_url": null,
+      "docs_url": "https://nationalarchives.ie/search-the-1926-census-2/permission-to-reuse-census-1926/",
+      "search_url_template": "https://nationalarchives.ie/search-the-1926-census-2/",
+      "allowed_hosts": [
+        "nationalarchives.ie"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "cc_by_4_0_with_attribution",
+      "license_tos": "CC BY 4.0 images/data, commercial reuse included, with attribution and without a paywall (specific to 1926 census only; per-form PDFs, no bulk API)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "cc_by_4_0_with_attribution"
+    },
+    {
+      "id": "lac_canada_census_export",
+      "name": "Library and Archives Canada — Census Data Export (1825–1931)",
+      "region": "CA",
+      "tier": "A",
+      "categories": [
+        "census"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://recherche-collection-search.bac-lac.gc.ca/eng/data-export/census",
+      "api_base_url": null,
+      "docs_url": "https://www.canada.ca/en/library-archives/terms-conditions.html",
+      "search_url_template": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?q={given_name}+{surname}",
+      "allowed_hosts": [
+        "recherche-collection-search.bac-lac.gc.ca"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "noncommercial_with_source",
+      "license_tos": "Split CSV exports 1825-1931, downloaded by a person (the site refuses automated requests). Free non-commercial reproduction if it is accurate, unrevised, untranslated and names title, author and source; commercial redistribution needs prior written permission",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "noncommercial_with_source"
+    },
+    {
+      "id": "oklahoma_historical_society_dawes",
+      "name": "Oklahoma Historical Society — Dawes Final Rolls Index",
+      "region": "US-OK",
+      "tier": "B",
+      "categories": [
+        "dawes_roll",
+        "tribal",
+        "census"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.okhistory.org/research/dawes",
+      "api_base_url": null,
+      "docs_url": "https://www.okhistory.org/research/dawes",
+      "search_url_template": "https://www.okhistory.org/research/dawesresults?fname={given_name}&lname={surname}",
+      "allowed_hosts": [
+        "www.okhistory.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Public research index provided by Oklahoma Historical Society; web lookup only",
+      "verified_date": "2026-12-29",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "oklahoma_historical_society_iph",
+      "name": "Oklahoma Historical Society — Indian Pioneer Histories Index",
+      "region": "US-OK",
+      "tier": "B",
+      "categories": [
+        "tribal",
+        "oral_history",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.okhistory.org/research/iph",
+      "api_base_url": null,
+      "docs_url": "https://www.okhistory.org/research/iphlist",
+      "search_url_template": "https://www.okhistory.org/research/iph?fname={given_name}&lname={surname}&action=Search",
+      "allowed_hosts": [
+        "www.okhistory.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Web every-name index (>45,000 names); no public API or bulk export",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "oklahoma_digital_prairie",
+      "name": "Oklahoma Digital Prairie (CONTENTdm / IIIF)",
+      "region": "US-OK",
+      "tier": "B",
+      "categories": [
+        "historical",
+        "newspapers",
+        "tribal",
+        "archival"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://digitalprairieok.net/",
+      "api_base_url": null,
+      "docs_url": "https://digitalprairieok.net/",
+      "search_url_template": "https://www.digitalprairie.ok.gov/digital/search/searchterm/{given_name}%20{surname}",
+      "allowed_hosts": [
+        "digitalprairieok.net",
+        "www.digitalprairie.ok.gov",
+        "digitalprairie.ok.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "verify_collection_rights",
+      "license_tos": "CONTENTdm IIIF delivery capability only — NOT a corpus-dump license; verify collection-level rights",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "verify_collection_rights"
+    },
+    {
+      "id": "freebmd_uk",
+      "name": "FreeBMD — England & Wales Civil Registration Index (Manual Browser Only)",
+      "region": "UK",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "births",
+        "marriages",
+        "deaths"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.freebmd.org.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.freebmd.org.uk/terms.html",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.freebmd.org.uk"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: personal research only; manual human search only; programs or sites that enter search parameters are forbidden; no reproduction beyond a single entry",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "irishgenealogy_ie",
+      "name": "IrishGenealogy.ie — Civil & Church Records of Ireland",
+      "region": "IE",
+      "tier": "B",
+      "categories": [
+        "vital",
+        "church"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.irishgenealogy.ie/",
+      "api_base_url": null,
+      "docs_url": "https://www.irishgenealogy.ie/faq/",
+      "search_url_template": "https://www.irishgenealogy.ie/",
+      "allowed_hosts": [
+        "www.irishgenealogy.ie"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Browser link-out only (the site uses reCAPTCHA to block automated software; no reuse terms on the pages read)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "digitalarkivet_norway",
+      "name": "Digitalarkivet — National Archives of Norway",
+      "region": "NO",
+      "tier": "B",
+      "categories": [
+        "census",
+        "church",
+        "vital",
+        "immigration"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.digitalarkivet.no/en/",
+      "api_base_url": null,
+      "docs_url": "https://www.digitalarkivet.no/en/content/about-da",
+      "search_url_template": "https://www.digitalarkivet.no/en/search/persons/advanced?firstname={given_name}&lastname={surname}",
+      "allowed_hosts": [
+        "www.digitalarkivet.no"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Browser link-out for name searches. The archive also has an open JSON API for the 1910 census (https://api.digitalarkivet.no/v1/census/1910/, CC BY 3.0 NO); this kit does not call it",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "compgen_gov_germany",
+      "name": "CompGen GOV — German Historical Gazetteer",
+      "region": "DE",
+      "tier": "B",
+      "categories": [
+        "places",
+        "gazetteer",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "manual_tos_review_required",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://gov.genealogy.net/",
+      "api_base_url": null,
+      "docs_url": "https://docs.genealogy.net/gov/referenz/rest-api/",
+      "search_url_template": "https://gov.genealogy.net/",
+      "allowed_hosts": [
+        "gov.genealogy.net"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "manual_tos_review_required",
+      "license_tos": "Official read-only REST API without registration (https://gov.genealogy.net/api); data CC BY-SA 4.0, name GOV as the source. On hold: a maintainer must decide before this kit calls it (manual_tos_review_required)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "hold",
+      "licence_scope": "manual_tos_review_required"
+    },
+    {
+      "id": "us_blm_glo",
+      "name": "U.S. Bureau of Land Management — General Land Office Records",
+      "region": "US",
+      "tier": "C",
+      "categories": [
+        "land",
+        "homestead",
+        "patents"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://glorecords.blm.gov/s/",
+      "api_base_url": null,
+      "docs_url": "https://glorecords.blm.gov/s/",
+      "search_url_template": "https://glorecords.blm.gov/s/advanced-search#/search?q={surname}&page=1&pageSize=25",
+      "allowed_hosts": [
+        "glorecords.blm.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Outbound discovery only. The general archive link searches for a word. Use the land helper for Advanced Search patent filters.",
+      "verified_date": "2026-12-29",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "nara_land_entry_files",
+      "name": "National Archives — Land Entry Case Files (RG 49)",
+      "region": "US",
+      "tier": "C",
+      "categories": [
+        "land",
+        "land_entry_files",
+        "homestead",
+        "cash_entry"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.archives.gov/research/land/accessing-land-entry-files",
+      "api_base_url": null,
+      "docs_url": "https://www.archives.gov/files/dc-metro/washington/natf-84.pdf",
+      "search_url_template": "https://www.archives.gov/research/land/accessing-land-entry-files",
+      "allowed_hosts": [
+        "www.archives.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Public research guide. Request copies separately via NATF Form 84 or the NARA order service. Fees may apply.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "us_ok_pottawatomie_deeds",
+      "name": "Pottawatomie County Clerk — Land Records and Deed Index",
+      "region": "US-OK",
+      "county": "Pottawatomie",
+      "tier": "C",
+      "categories": [
+        "land",
+        "deeds",
+        "grantor_grantee"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.pottawatomiecountyok.gov/175/County-Clerks-Office",
+      "api_base_url": null,
+      "docs_url": "https://kofilequicklinks.com/PottawatomieOK/Default.aspx",
+      "search_url_template": "https://www.pottawatomiecountyok.gov/175/County-Clerks-Office",
+      "allowed_hosts": [
+        "www.pottawatomiecountyok.gov",
+        "kofilequicklinks.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Open Land Records on the clerk's page manually. The pre-1985 link includes the 1892–1952 deed index. Check each provider's terms before obtaining copies.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "us_oh_union_deeds",
+      "name": "Union County Recorder — Grantor and Grantee Deed Indexes",
+      "region": "US-OH",
+      "county": "Union",
+      "tier": "C",
+      "categories": [
+        "land",
+        "deeds",
+        "grantor_grantee"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.unioncountyohio.gov/Recorder-Disclaimer/",
+      "api_base_url": null,
+      "docs_url": "https://www.unioncountyohio.gov/Recorder-Disclaimer/",
+      "search_url_template": "https://www.unioncountyohio.gov/Recorder-Disclaimer/",
+      "allowed_hosts": [
+        "www.unioncountyohio.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Manual access to direct and reverse index books from 1875 to 1994 with gaps. See the recorder's disclaimer and separate search for 1995 onward.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "us_pa_bucks_deeds",
+      "name": "Bucks County Recorder of Deeds — Direct and Indirect Party Indexes",
+      "region": "US-PA",
+      "county": "Bucks",
+      "tier": "C",
+      "categories": [
+        "land",
+        "deeds",
+        "grantor_grantee"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://buckscounty.gov/601/Property-Records",
+      "api_base_url": null,
+      "docs_url": "https://buckscounty.gov/601/Property-Records",
+      "search_url_template": "https://buckscounty.gov/601/Property-Records",
+      "allowed_hosts": [
+        "buckscounty.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Public guide to grantor and grantee books grouped by year. Consult the recorder's office for access and copy fees.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "us_ca_san_bernardino_deeds",
+      "name": "San Bernardino County Recorder-Clerk — Grantor/Grantee Index",
+      "region": "US-CA",
+      "county": "San Bernardino",
+      "tier": "C",
+      "categories": [
+        "land",
+        "deeds",
+        "grantor_grantee"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://arc.sbcounty.gov/property-research/",
+      "api_base_url": null,
+      "docs_url": "https://arc.sbcounty.gov/property-research/",
+      "search_url_template": "https://arc.sbcounty.gov/property-research/",
+      "allowed_hosts": [
+        "arc.sbcounty.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Manual name index from 1958. Deed images are not shown in the online index. Consult earlier microfilm at the recorder's office.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "us_tx_travis_deeds",
+      "name": "Travis County Clerk — Real Property Records",
+      "region": "US-TX",
+      "county": "Travis",
+      "tier": "C",
+      "categories": [
+        "land",
+        "deeds",
+        "grantor_grantee"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://countyclerk.traviscountytx.gov/departments/recording/real-property/",
+      "api_base_url": null,
+      "docs_url": "https://countyclerk.traviscountytx.gov/departments/recording/search-copies-of-records/",
+      "search_url_template": "https://countyclerk.traviscountytx.gov/departments/recording/real-property/",
+      "allowed_hosts": [
+        "countyclerk.traviscountytx.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "link_out_only",
+      "license_tos": "Use the clerk's Public Records Search manually for unrestricted records. See the clerk's instructions for copies and fees.",
+      "verified_date": "2026-12-29"
+    },
+    {
+      "id": "familysearch_catalog",
+      "name": "FamilySearch Historical Records & Catalog",
+      "region": "GLOBAL",
+      "tier": "C",
+      "categories": [
+        "census",
+        "vital",
+        "church",
+        "probate",
+        "land",
+        "immigration"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.familysearch.org/search/",
+      "allotment_jackets_url": "https://www.familysearch.org/en/search/collection/1390101",
+      "api_base_url": null,
+      "docs_url": "https://developers.familysearch.org/main/docs/authentication",
+      "search_url_template": "https://www.familysearch.org/search/record/results?q.surname={surname}&q.givenName={given_name}&q.birthLikeDate.from={birth_year_from}&q.birthLikeDate.to={birth_year_to}&q.anyPlace={location}",
+      "allowed_hosts": [
+        "www.familysearch.org"
+      ],
+      "auth": "oauth2_registered_client_or_free_web",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Personal, non-commercial use; scraping, bulk download and harvesting need prior written permission. The API is for approved, registered apps only (OAuth 2.0; PKCE for native and mobile apps). Outbound web discovery link only",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "ellis_island_passengers",
+      "name": "Ellis Island / Statue of Liberty Foundation Passenger Search (Manual Browser Only)",
+      "region": "US",
+      "tier": "D",
+      "categories": [
+        "immigration",
+        "passenger_lists"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.statueofliberty.org/discover/heritagesearch/",
+      "api_base_url": null,
+      "docs_url": "https://www.statueofliberty.org/wp-content/uploads/2026/06/terms-of-use_combined_final_2.html",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.statueofliberty.org"
+      ],
+      "auth": "free_account_web",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: terms forbid any robot, spider, search or retrieval application, extraction tool or data mining, and framing or mirroring",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "usgenweb",
+      "name": "USGenWeb Project",
+      "region": "US",
+      "tier": "C",
+      "categories": [
+        "county_records",
+        "cemetery",
+        "vital",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://usgenweb.org/",
+      "api_base_url": null,
+      "docs_url": "https://usgenweb.org/volunteers/copyright.html",
+      "search_url_template": "https://usgenweb.org/",
+      "allowed_hosts": [
+        "usgenweb.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Volunteer county portals; outbound discovery link only",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "cyndis_list",
+      "name": "Cyndi's List of Genealogy Sites on the Internet",
+      "region": "GLOBAL",
+      "tier": "C",
+      "categories": [
+        "directory",
+        "research_guides"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.cyndislist.com/",
+      "api_base_url": null,
+      "docs_url": "https://www.cyndislist.com/terms/",
+      "search_url_template": "https://www.cyndislist.com/",
+      "allowed_hosts": [
+        "www.cyndislist.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Outbound links permitted; NO copying, storage, or redistribution",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "genuki_uk",
+      "name": "GENUKI — UK & Ireland Genealogy Information Service",
+      "region": "UK",
+      "tier": "C",
+      "categories": [
+        "directory",
+        "places",
+        "church",
+        "research_guides"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "homepage": "https://www.genuki.org.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.genuki.org.uk/org/help/reference/copyrightnotice",
+      "search_url_template": "https://www.genuki.org.uk/",
+      "allowed_hosts": [
+        "www.genuki.org.uk"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "license_tos": "Copyright and database right: personal research only, no copying to other websites; short extracts for a family history are free with GENUKI named; other use needs the trustees' permission; some pages add contributor rules; outbound discovery link only",
+      "verified_date": "2026-12-25",
+      "automation_decision": "manual-only",
+      "licence_scope": "link_out_only"
+    },
+    {
+      "id": "freecen_uk",
+      "name": "FreeCEN — UK 19th-Century Census (Manual Browser Only)",
+      "region": "UK",
+      "tier": "D",
+      "categories": [
+        "census"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.freecen.org.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.freecen.org.uk/terms-and-conditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.freecen.org.uk"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: manual human search only; front-end programs forbidden; no reproduction",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "freereg_uk",
+      "name": "FreeREG — UK Parish Register Transcriptions (Manual Browser Only)",
+      "region": "UK",
+      "tier": "D",
+      "categories": [
+        "church",
+        "vital"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.freereg.org.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.freereg.org.uk/terms-and-conditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.freereg.org.uk"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: manual human search only; front-end programs forbidden; no reproduction",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "scotlandspeople_uk",
+      "name": "ScotlandsPeople (Manual Browser Only)",
+      "region": "UK",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "census",
+        "church",
+        "probate"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.scotlandspeople.gov.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.scotlandspeople.gov.uk/content/terms-and-conditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.scotlandspeople.gov.uk"
+      ],
+      "auth": "account_credits",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: explicit anti-scraping, crawler, and automated-access ban",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "portale_antenati_it",
+      "name": "Portale Antenati — Italian State Archives (Manual Browser Only)",
+      "region": "IT",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "civil_registration"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://antenati.cultura.gov.it/",
+      "api_base_url": null,
+      "docs_url": "https://antenati.cultura.gov.it/note-legali/",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "antenati.cultura.gov.it"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "DO NOT AUTOMATE: images for strictly personal, non-commercial use; no publication without express authorisation; no mirroring; the site refuses automated requests (HTTP 403)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "matricula_online_eu",
+      "name": "Matricula Online — European Church Registers (Manual Browser Only)",
+      "region": "DE",
+      "tier": "D",
+      "categories": [
+        "church"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://data.matricula-online.eu/",
+      "api_base_url": null,
+      "docs_url": "https://data.matricula-online.eu/en/nutzungsbedingungen/",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "data.matricula-online.eu"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: CC BY-NC-ND 2.0 + explicit ban on scripts, crawlers, scrapers, headless browsers, and AI agents. Church registers of Austria, Germany, Italy, Luxembourg, Poland, Serbia and Slovenia (listed here under DE)",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "archion_de",
+      "name": "Archion — German Protestant Church Books (Manual Browser Only)",
+      "region": "DE",
+      "tier": "D",
+      "categories": [
+        "church"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.archion.de/",
+      "api_base_url": null,
+      "docs_url": "https://www.archion.de/en/terms-and-conditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.archion.de"
+      ],
+      "auth": "subscription",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: Terms §5.1 prohibits systematic or automatic retrieval",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "geneanet",
+      "name": "Geneanet (Manual Browser Only)",
+      "region": "FR",
+      "tier": "D",
+      "categories": [
+        "trees",
+        "vital",
+        "historical"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.geneanet.org/",
+      "api_base_url": null,
+      "docs_url": "https://en.geneanet.org/legal/cgu/",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.geneanet.org"
+      ],
+      "auth": "free_account_web",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: explicit automatic-access and robot ban; ordinary web browser only; no commercial use",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "filae_fr",
+      "name": "Filae — French Historical Records (Manual Browser Only)",
+      "region": "FR",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "census"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.filae.com/",
+      "api_base_url": null,
+      "docs_url": "https://www.filae.com/ressources/conditions-generales-de-vente/",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.filae.com"
+      ],
+      "auth": "subscription",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: explicit bot, crawler, and scraping ban",
+      "verified_date": "2026-12-25",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "ancestry",
+      "name": "Ancestry (Manual Browser Only)",
+      "region": "GLOBAL",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "census",
+        "trees",
+        "immigration",
+        "military"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.ancestry.com/",
+      "api_base_url": null,
+      "docs_url": "https://www.ancestry.com/c/legal/termsandconditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.ancestry.com"
+      ],
+      "auth": "subscription",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: Terms and Conditions §1.3 (effective 2026-05-12) forbid accessing, acquiring, copying, or monitoring any portion of the Services by any manual, automated, or programmatic method that exceeds intended standard human use, and forbid using content to train or fine-tune AI/ML systems",
+      "verified_date": "2026-12-28",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "myheritage",
+      "name": "MyHeritage (Manual Browser Only)",
+      "region": "GLOBAL",
+      "tier": "D",
+      "categories": [
+        "vital",
+        "census",
+        "trees",
+        "historical"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.myheritage.com/",
+      "api_base_url": null,
+      "docs_url": "https://www.myheritage.com/terms-and-conditions",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.myheritage.com"
+      ],
+      "auth": "subscription",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: Terms and Conditions (updated 2026-04-16) forbid AI agents, bots, or automated systems from accessing, scraping, or interacting with the service, and prohibit facilitating account access by any AI Tool or third-party automated interface",
+      "verified_date": "2026-12-28",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "findagrave",
+      "name": "Find a Grave (Manual Browser Only)",
+      "region": "GLOBAL",
+      "tier": "D",
+      "categories": [
+        "cemeteries",
+        "cemetery",
+        "obituaries",
+        "vital"
+      ],
+      "access_mode": "manual_only",
+      "status": "automation_prohibited",
+      "automation_allowed": false,
+      "automation_prohibited": true,
+      "homepage": "https://www.findagrave.com/",
+      "api_base_url": null,
+      "docs_url": "https://www.findagrave.com/robots.txt",
+      "search_url_template": null,
+      "allowed_hosts": [
+        "www.findagrave.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 0,
+      "cache_policy": "prohibited",
+      "license_tos": "STRICTLY DO NOT AUTOMATE: robots.txt disallows AI training crawlers and user-initiated AI agents (Claude-User, ChatGPT-User, Perplexity-User, Google-Agent, etc.) as well as /memorial/search; also covered by Ancestry Terms and Conditions §1.3 (effective 2026-05-12) prohibiting automated access exceeding standard human use",
+      "verified_date": "2026-12-28",
+      "automation_decision": "prohibited",
+      "licence_scope": "prohibited"
+    },
+    {
+      "id": "nara_dawes_five_tribes",
+      "name": "NARA Five Civilized Tribes (Dawes Commission) Records",
+      "region": "US-OK",
+      "tier": "A+",
+      "categories": [
+        "dawes_roll",
+        "tribal",
+        "census",
+        "land",
+        "archival"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://www.archives.gov/research/native-americans/dawes",
+      "api_base_url": "https://catalog.archives.gov/api/v2/records/search",
+      "docs_url": "https://www.archives.gov/research/native-americans/dawes",
+      "search_url_template": "https://catalog.archives.gov/search?q={given_name}%20{surname}%20251747",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "catalog.archives.gov"
+      ],
+      "auth": "none_s3_or_nara_api_key",
+      "rate_limit_rpm": 20,
+      "cache_policy": "public_domain_us_gov_bulk_api_by_users_own_terms",
+      "licence_scope": "us_gov_public_domain",
+      "license_tos": "US Government work. Bulk Catalog data comes from AWS S3 and may be stored. For the Catalog API see the terms in the entry nara_catalog. The search link looks in the enrollment cards (NAID 251747). Applications for Allotment / Land-Allotment Jackets (559520) are online at FamilySearch and Ancestry, not in the NARA Catalog",
+      "join_keys": {
+        "final_rolls_naid": "608958",
+        "enrollment_cards_naid": "251747",
+        "enrollment_applications_naid": "617283",
+        "applications_1896_naid": "649436",
+        "allotment_maps_naid": "652462",
+        "choctaw_chickasaw_citizenship_court_naid": "650814",
+        "land_allotment_jackets_naid": "559520"
+      },
+      "verified_date": "2026-12-25",
+      "gotchas": [
+        "The Catalog images and microfilm T529 show the approved rolls. The series also holds disapproved rolls (applications stricken or rejected). A person who is missing on the approved rolls may still have an enrollment card or an application (doubtful, rejected, or the 1896 applications)."
+      ]
+    },
+    {
+      "id": "nara_guion_miller_eastern_cherokee",
+      "name": "NARA Guion Miller Roll (Eastern Cherokee Applications & Testimony)",
+      "region": "US",
+      "tier": "A+",
+      "categories": [
+        "tribal",
+        "census",
+        "archival"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://www.archives.gov/research/native-americans/rolls/guion-miller-rolls",
+      "api_base_url": "https://catalog.archives.gov/api/v2/records/search",
+      "docs_url": "https://www.archives.gov/research/native-americans/rolls/guion-miller-rolls",
+      "search_url_template": "https://catalog.archives.gov/search?q={given_name}%20{surname}%20301643",
+      "allowed_hosts": [
+        "www.archives.gov",
+        "catalog.archives.gov"
+      ],
+      "auth": "none_s3_or_nara_api_key",
+      "rate_limit_rpm": 20,
+      "cache_policy": "public_domain_us_gov_bulk_api_by_users_own_terms",
+      "licence_scope": "us_gov_public_domain",
+      "license_tos": "US Government work. Bulk Catalog data comes from AWS S3 and may be stored. For the Catalog API see the terms in the entry nara_catalog. NARA M1104 Applications (NAID 301643), Name Index (NAID 300330), M685 Final Roll/Testimony (NAID 300329)",
+      "join_keys": {
+        "m1104_applications_naid": "301643",
+        "name_index_naid": "300330",
+        "m685_final_roll_testimony_naid": "300329"
+      },
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "geonames_gazetteer",
+      "name": "GeoNames Geographical Database & Web Services",
+      "region": "GLOBAL",
+      "tier": "A+",
+      "categories": [
+        "places",
+        "gazetteer"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://www.geonames.org/",
+      "api_base_url": "https://secure.geonames.org/",
+      "docs_url": "https://www.geonames.org/export/web-services.html",
+      "search_url_template": "https://www.geonames.org/search.html?q={location}",
+      "allowed_hosts": [
+        "www.geonames.org",
+        "secure.geonames.org",
+        "download.geonames.org"
+      ],
+      "auth": "free_username_for_api_none_for_daily_dump",
+      "rate_limit_rpm": 16,
+      "cache_policy": "cc_by_4_0_with_attribution",
+      "licence_scope": "metadata_and_coordinates",
+      "license_tos": "CC BY 4.0; daily bulk extracts + web services (free username: 1,000 credits/hr and 10,000 credits/day; most calls cost 1 credit, some more)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "getty_vocabularies_tgn",
+      "name": "Getty Vocabularies (TGN / ULAN / AAT) Linked Open Data",
+      "region": "GLOBAL",
+      "tier": "A",
+      "categories": [
+        "places",
+        "gazetteer",
+        "historical"
+      ],
+      "access_mode": "api_terms_controlled",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://www.getty.edu/research-conservation/tools-databases/vocabularies/",
+      "api_base_url": "https://data.getty.edu/vocab/sparql",
+      "docs_url": "https://data.getty.edu/vocabularies/docs/",
+      "search_url_template": "https://www.getty.edu/vow/TGNSearchPage.jsp",
+      "allowed_hosts": [
+        "data.getty.edu",
+        "vocab.getty.edu",
+        "www.getty.edu"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 20,
+      "cache_policy": "cc0_public_domain",
+      "licence_scope": "metadata_cc0",
+      "license_tos": "CC0 1.0 Linked Open Data (REST JSON-LD at data.getty.edu/vocab/<vocabulary>/<id> + SPARQL); no bulk download offered yet on the new site (2026-12-25)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "whos_on_first",
+      "name": "Who's On First Historical & Administrative Gazetteer",
+      "region": "GLOBAL",
+      "tier": "A",
+      "categories": [
+        "places",
+        "gazetteer"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://whosonfirst.org/",
+      "api_base_url": null,
+      "docs_url": "https://whosonfirst.org/docs/licenses/",
+      "search_url_template": "https://spelunker.whosonfirst.org/search/?q={location}",
+      "allowed_hosts": [
+        "whosonfirst.org",
+        "spelunker.whosonfirst.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 20,
+      "cache_policy": "per_source_licence_bulk",
+      "licence_scope": "per_source_licence",
+      "license_tos": "GeoJSON/CSV/SQLite bulk downloads; obey per-source attribution/license field",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "dbpedia_sparql",
+      "name": "DBpedia Linked Open Data SPARQL Endpoint",
+      "region": "GLOBAL",
+      "tier": "B+",
+      "categories": [
+        "biography",
+        "places",
+        "historical"
+      ],
+      "access_mode": "bulk_dataset",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "allow",
+      "homepage": "https://www.dbpedia.org/",
+      "api_base_url": "https://dbpedia.org/sparql",
+      "docs_url": "https://www.dbpedia.org/resources/sparql/",
+      "search_url_template": "https://lookup.dbpedia.org/api/search?query={given_name}+{surname}",
+      "allowed_hosts": [
+        "dbpedia.org",
+        "www.dbpedia.org",
+        "lookup.dbpedia.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 15,
+      "cache_policy": "cc_by_sa_3_0",
+      "licence_scope": "metadata_cc_by_sa",
+      "license_tos": "CC BY-SA 3.0 and GNU Free Documentation License (text from Wikipedia); SPARQL endpoint capped at 10,000 rows / 120s (check X-SPARQL-MaxRows); prefer dumps for bulk",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "osm_nominatim",
+      "name": "OpenStreetMap Nominatim Geocoder (read the usage policy first: operations.osmfoundation.org/policies/nominatim)",
+      "region": "GLOBAL",
+      "tier": "B",
+      "categories": [
+        "places",
+        "gazetteer"
+      ],
+      "access_mode": "api_terms_controlled",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "live-only",
+      "homepage": "https://nominatim.openstreetmap.org/",
+      "api_base_url": "https://nominatim.openstreetmap.org/search",
+      "docs_url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "search_url_template": "https://nominatim.openstreetmap.org/ui/search.html?q={location}",
+      "allowed_hosts": [
+        "nominatim.openstreetmap.org"
+      ],
+      "auth": "none_descriptive_ua_required",
+      "rate_limit_rpm": 60,
+      "cache_policy": "cache_results_locally_no_bulk_harvesting",
+      "licence_scope": "odbl_with_attribution",
+      "license_tos": "ODbL with attribution; at most 1 req/s (4 per minute for regular or day-long scripts), identifying User-Agent, results must be cached, no autocomplete, NO bulk or systematic queries. An AI assistant may only suggest this service if it points to the usage policy and explains its limits",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "national_archives_korea",
+      "name": "National Archives of Korea OpenAPI (data.go.kr)",
+      "region": "KR",
+      "tier": "A",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "api_terms_controlled",
+      "status": "verified_active",
+      "automation_allowed": true,
+      "automation_prohibited": false,
+      "automation_decision": "live-only",
+      "homepage": "https://www.archives.go.kr/",
+      "api_base_url": null,
+      "docs_url": "https://www.data.go.kr/data/15158780/openapi.do",
+      "search_url_template": "https://www.archives.go.kr/",
+      "allowed_hosts": [
+        "www.archives.go.kr",
+        "www.data.go.kr"
+      ],
+      "auth": "data_go_kr_api_key",
+      "rate_limit_rpm": 10,
+      "cache_policy": "preserve_item_level_rights",
+      "licence_scope": "kogl_type_1_attribution",
+      "license_tos": "Free REST/XML API on data.go.kr with a key (1,000 calls for a development account, more on request); KOGL Type 1 licence: name the source",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "mexico_agn",
+      "name": "Archivo General de la Nacion (Mexico) — Repositorio",
+      "region": "MX",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://repositorio.agn.gob.mx/",
+      "api_base_url": null,
+      "docs_url": "https://repositorio.agn.gob.mx/condiciones-de-uso",
+      "search_url_template": "https://repositorio.agn.gob.mx/",
+      "allowed_hosts": [
+        "repositorio.agn.gob.mx"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Free access; reuse and publication allowed with the source named and moral rights respected; outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "brazil_arquivo_nacional_dibrarq",
+      "name": "Arquivo Nacional (Brazil) — DIBRARQ",
+      "region": "BR",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://dibrarq.arquivonacional.gov.br/",
+      "api_base_url": null,
+      "docs_url": "https://dibrarq.arquivonacional.gov.br/",
+      "search_url_template": "https://dibrarq.arquivonacional.gov.br/",
+      "allowed_hosts": [
+        "dibrarq.arquivonacional.gov.br"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Directory of Brazilian archives and their holdings, not a person index; site content CC BY-ND 3.0; outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "chile_memoria_chilena",
+      "name": "Memoria Chilena (Biblioteca Nacional de Chile)",
+      "region": "CL",
+      "tier": "C",
+      "categories": [
+        "historical",
+        "archival"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.memoriachilena.gob.cl/",
+      "api_base_url": null,
+      "docs_url": "https://www.memoriachilena.gob.cl/",
+      "search_url_template": "https://www.memoriachilena.gob.cl/",
+      "allowed_hosts": [
+        "www.memoriachilena.gob.cl"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "\"Some rights reserved\" (no details on the pages read); outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "national_archives_japan",
+      "name": "National Archives of Japan Digital Archive",
+      "region": "JP",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.digital.archives.go.jp/",
+      "api_base_url": null,
+      "docs_url": "https://www.digital.archives.go.jp/secondary-use",
+      "search_url_template": "https://www.digital.archives.go.jp/",
+      "allowed_hosts": [
+        "www.digital.archives.go.jp"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "metadata_cc0_content_free_reuse",
+      "license_tos": "Catalogue data CC0 1.0; digital content may be copied, changed and redistributed, also commercially, without application (naming the source is recommended; third-party rights stay your task); outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "national_archives_india_abhilekh",
+      "name": "National Archives of India — Abhilekh Patal",
+      "region": "IN",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.abhilekh-patal.in/",
+      "api_base_url": null,
+      "docs_url": "https://www.abhilekh-patal.in/Shared/Home/PrivacyPolicy",
+      "search_url_template": "https://www.abhilekh-patal.in/",
+      "allowed_hosts": [
+        "www.abhilekh-patal.in"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Reproduction is free of charge after permission by mail from the National Archives of India, accurate and with the source named; outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "national_archives_singapore",
+      "name": "National Archives of Singapore — Archives Online",
+      "region": "SG",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.nas.gov.sg/archivesonline/",
+      "api_base_url": null,
+      "docs_url": "https://www.nlb.gov.sg/main/Terms-of-Use",
+      "search_url_template": "https://www.nas.gov.sg/archivesonline/",
+      "allowed_hosts": [
+        "www.nas.gov.sg"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Download and print for personal, non-commercial use only; other reuse, and hyperlinks placed on another website, need the library board's written permission; outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "south_africa_narssa_naairs",
+      "name": "National Archives and Records Service of South Africa (NARSSA / NAAIRS)",
+      "region": "ZA",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "probate",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.nationalarchives.gov.za/",
+      "api_base_url": null,
+      "docs_url": "https://www.nationalarchives.gov.za/disclaimer",
+      "search_url_template": "https://www.nationalarchives.gov.za/",
+      "allowed_hosts": [
+        "www.nationalarchives.gov.za"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Copyright: material must be cleared by the National Archives and Records Service before further use; outbound discovery link only (NAAIRS migration caution; no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "wa_state_archives",
+      "name": "Washington State Digital Archives",
+      "region": "US-WA",
+      "tier": "C",
+      "categories": [
+        "vital",
+        "census",
+        "land",
+        "probate",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://digitalarchives.wa.gov/",
+      "api_base_url": null,
+      "docs_url": "https://digitalarchives.wa.gov/StaticContent/da_policies",
+      "search_url_template": "https://digitalarchives.wa.gov/",
+      "allowed_hosts": [
+        "digitalarchives.wa.gov"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Records may be searched, viewed, printed and downloaded free of charge. The search form has no address that can be linked: open the page and type the name (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "texas_digital_archive",
+      "name": "Texas Digital Archive (TSLAC)",
+      "region": "US-TX",
+      "tier": "C",
+      "categories": [
+        "archival",
+        "land",
+        "military",
+        "historical"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://tsl.access.preservica.com/",
+      "api_base_url": null,
+      "docs_url": "https://tsl.access.preservica.com/tda/faqs/",
+      "search_url_template": "https://tsl.access.preservica.com/",
+      "allowed_hosts": [
+        "tsl.access.preservica.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Records in the portal are unrestricted and free to view and download one at a time; copyright of material received from others stays your task to check; credit \"Courtesy of Texas State Library and Archives Commission\"; outbound discovery link only (no scraper)",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "calisphere_ca",
+      "name": "Calisphere (University of California Digital Collections)",
+      "region": "US-CA",
+      "tier": "C",
+      "categories": [
+        "historical",
+        "archival",
+        "newspapers"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://calisphere.org/",
+      "api_base_url": null,
+      "docs_url": "https://calisphere.org/terms/",
+      "search_url_template": "https://calisphere.org/search/?q={given_name}+{surname}",
+      "allowed_hosts": [
+        "calisphere.org"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "per_collection_verify",
+      "license_tos": "Links need no permission; item information (metadata) may be shared and reused; the items themselves have different rights: check each item; outbound discovery link only",
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "factgrid_wikibase",
+      "name": "FactGrid — Historical Research Wikibase (University of Erfurt / Gotha Research Centre)",
+      "region": "GLOBAL",
+      "tier": "C",
+      "categories": [
+        "historical",
+        "linked_data",
+        "places",
+        "people"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://database.factgrid.de/wiki/Main_Page",
+      "api_base_url": null,
+      "docs_url": "https://database.factgrid.de/wiki/Main_Page",
+      "search_url_template": "https://database.factgrid.de/w/index.php?search={given_name}+{surname}",
+      "allowed_hosts": [
+        "database.factgrid.de"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "cc0_data_manual_browser",
+      "license_tos": "CC0 structured historical data; automated HTTP clients are gated behind mod_repudiator proof-of-work — use manual browser lookup only",
+      "gotchas": [
+        "Automated HTTP requests hit mod_repudiator anti-bot challenge; open search URLs in a human browser."
+      ],
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "accessgenealogy",
+      "name": "AccessGenealogy — Free US & Native American Genealogy Directory",
+      "region": "US",
+      "tier": "C",
+      "categories": [
+        "directory",
+        "native_american",
+        "census",
+        "vital",
+        "military",
+        "cemeteries"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://accessgenealogy.com/",
+      "api_base_url": null,
+      "docs_url": "https://accessgenealogy.com/genealogy-databases",
+      "search_url_template": "https://accessgenealogy.com/?s={given_name}+{surname}",
+      "allowed_hosts": [
+        "accessgenealogy.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Free human-browsable genealogy directory and transcribed articles; extracts for personal, non-commercial use only, no storage in another website or retrieval system without written permission (accessgenealogy.com/copyright); outbound discovery link only",
+      "gotchas": [
+        "Site search only covers AccessGenealogy articles and book introduction pages, not linked external sites or individual hosted databases — browse state/topic pages and search databases one-by-one."
+      ],
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "ukbmd_uk",
+      "name": "UKBMD — UK Local & GRO Births, Marriages, Deaths & Census Directory",
+      "region": "UK",
+      "tier": "C",
+      "categories": [
+        "directory",
+        "vital",
+        "census",
+        "parish"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://www.ukbmd.org.uk/",
+      "api_base_url": null,
+      "docs_url": "https://www.ukbmd.org.uk/local",
+      "search_url_template": "https://www.ukbmd.org.uk/",
+      "allowed_hosts": [
+        "www.ukbmd.org.uk"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Free volunteer-curated directory of UK Local BMD and county transcription websites; personal reference only, commercial use needs a licence (ukbmd.org.uk/TermsAndConditions); outbound discovery link only",
+      "gotchas": [
+        "Prefer Local BMD indexes (transcribed from original local register offices) over secondary central GRO quarterly indexes, which contain transcription errors and omissions.",
+        "County listings follow pre-1974 historical UK county boundaries rather than modern administrative counties."
+      ],
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "linkpendium",
+      "name": "Linkpendium — US Locality & Worldwide Surname Genealogy Directory",
+      "region": "GLOBAL",
+      "tier": "C",
+      "categories": [
+        "directory",
+        "localities",
+        "surnames",
+        "biographies"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://linkpendium.com/",
+      "api_base_url": null,
+      "docs_url": "https://linkpendium.com/aup.php",
+      "search_url_template": "https://linkpendium.com/",
+      "allowed_hosts": [
+        "linkpendium.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "manual_only",
+      "license_tos": "Free human-browsable 11M+ genealogy link directory (US states/counties + worldwide surnames). Links to any page are welcome; copying, spidering or bulk download for another product or service, and use for training language models, are forbidden; outbound discovery link only",
+      "gotchas": [
+        "Linkpendium's Family Discoverer search indexes only a subset of linked pages; always browse the state/county locality and surname directory pages directly for brick-wall records."
+      ],
+      "verified_date": "2026-12-25"
+    },
+    {
+      "id": "genealogy_trails",
+      "name": "Genealogy Trails History Group — Free Volunteer US County Transcriptions",
+      "region": "US",
+      "tier": "C",
+      "categories": [
+        "transcriptions",
+        "vital",
+        "obituaries",
+        "military",
+        "cemeteries",
+        "native_american"
+      ],
+      "access_mode": "web_search_url",
+      "status": "link_out_only",
+      "automation_allowed": false,
+      "automation_prohibited": false,
+      "automation_decision": "manual-only",
+      "homepage": "https://genealogytrails.com/",
+      "api_base_url": null,
+      "docs_url": "https://genealogytrails.com/search.html",
+      "search_url_template": "https://genealogytrails.com/search.html",
+      "allowed_hosts": [
+        "genealogytrails.com"
+      ],
+      "auth": "none",
+      "rate_limit_rpm": 10,
+      "cache_policy": "link_out_only",
+      "licence_scope": "personal_use_only_no_republish",
+      "license_tos": "Free volunteer transcriptions for personal family research only; copying or republishing transcriptions to any other website is explicitly prohibited by copyright notice",
+      "gotchas": [
+        "Transcriptions are derivative volunteer works for personal use only (never republish); always locate and verify the cited original newspaper, cemetery, pension, or county record."
+      ],
+      "verified_date": "2026-12-25"
+    }
+  ]
+}
