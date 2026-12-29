@@ -1,4 +1,5 @@
-// Copilot Dynamic Workflow definition for step 4 of the handwritten-scans-to-pdf skill.
+// Optional GitHub Copilot Dynamic Workflow for step 4 of the handwritten-scans-to-pdf skill.
+// Other agents use scripts/reader_prompt.py and assets/transcription-rules.md instead.
 // Author into the current session with:
 //   1. dynamic_workflows_manage({ operation: "guide" })
 //   2. dynamic_workflows_manage({ operation: "author", meta, run: <the run function expression below> })
@@ -158,15 +159,27 @@ As soon as you have finished reading, give your final answer as JSON with:
 - note: an empty string "" if nothing was unusual, or a brief note if something was unusual (single page, blank, damage, unreadable area${s.hint ? '; and how many readings the machine transcript made you change' : ''}).`;
 
   const save = async (s, result) => {
-    const text = result && typeof result.text === 'string' ? result.text.replace(/\r\n?/g, '\n').trim() : '';
+    const outPath = path.join(WORK, 'text', `${s.stem}.txt`);
+    let text = result && typeof result.text === 'string' ? result.text.replace(/\r\n?/g, '\n').trim() : '';
+    if (!text && await exists(outPath)) {
+      text = (await fs.readFile(outPath, 'utf-8')).replace(/\r\n?/g, '\n').trim();
+    }
     if (!text) return { stem: s.stem, written: false, lines: 0, note: result && result.note ? result.note : '' };
-    await fs.writeFile(path.join(WORK, 'text', `${s.stem}.txt`), text + '\n', 'utf-8');
+    await fs.writeFile(outPath, text + '\n', 'utf-8');
     return {
       stem: s.stem,
       written: true,
       lines: text.split('\n').filter((line) => line.trim()).length,
-      note: result.note || '',
+      note: (result && result.note) || '',
     };
+  };
+
+  const promptFor = async (s) => {
+    // Prefer a prompt written by reader_prompt.py so the generic and Copilot paths share rules.
+    // Fall back to the inline prompt so an existing Copilot run still works without that step.
+    const shared = path.join(WORK, 'prompts', `${s.stem}.txt`);
+    if (await exists(shared)) return fs.readFile(shared, 'utf-8');
+    return buildPrompt(s);
   };
 
   const readOne = async (s) => {
@@ -177,7 +190,7 @@ As soon as you have finished reading, give your final answer as JSON with:
     if (model) options.model = model;
     if (effort) options.reasoningEffort = effort;
     // Saved as each reader finishes, so an interrupted run keeps every finished scan.
-    return save(s, await ctx.agent(buildPrompt(s), options));
+    return save(s, await ctx.agent(await promptFor(s), options));
   };
 
   // One reader first, so the ~62K-token prompt every reader shares is in the model's cache before

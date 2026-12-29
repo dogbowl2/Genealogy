@@ -1,7 +1,7 @@
 ---
 name: handwritten-scans-to-pdf
 license: MIT
-description: Convert a folder of handwritten JPG scans (old court records, deeds, wills, parish registers, letters, diaries, ledgers, census or microfilm images from FamilySearch, Ancestry and similar) into one searchable PDF plus a text transcript, by having vision-capable reader subagents transcribe every scan and placing that text over the page images. Use this whenever the user points at a folder of scanned or photographed handwriting and wants OCR, a searchable or OCR'd PDF, a transcription, or to "do the same as last time" for another folder, and also when ordinary OCR has produced garbage on handwritten pages. Printed or typed scans do not need this skill's transcription step; it says how to handle them too.
+description: Convert a folder of handwritten JPG scans (old court records, deeds, wills, parish registers, letters, diaries, ledgers, census or microfilm images from FamilySearch, Ancestry and similar) into one searchable PDF plus a text transcript, by having a vision-capable reader transcribe every scan and placing that text over the page images. Use this whenever the user points at a folder of scanned or photographed handwriting and wants OCR, a searchable or OCR'd PDF, a transcription, or to "do the same as last time" for another folder, and also when ordinary OCR has produced garbage on handwritten pages. Printed or typed scans do not need this skill's transcription step; it says how to handle them too.
 ---
 
 # Handwritten scans to a searchable PDF
@@ -9,8 +9,14 @@ description: Convert a folder of handwritten JPG scans (old court records, deeds
 Ordinary OCR engines read print well and handwriting badly. Measured on an 18th-century court
 order book, the local engine found 30% of the words on a page; Claude Opus reading the same page
 found 90%, and most of the remaining disagreement was mistakes in the reference transcript. So for
-handwriting the text comes from vision-capable reader subagents, and the local engine is used only
+handwriting the text comes from a vision-capable reader, and the local engine is used only
 to find where the lines sit on the page so the text can be laid over the image.
+
+Any coding agent that can follow this `SKILL.md`, open images, and run shell commands can do the
+work. Use subagents when you have them, one scan at a time when you do not, or the optional
+GitHub Copilot dynamic workflows if that is the agent you are running. Transcription rules live
+in `assets/transcription-rules.md`; `scripts/reader_prompt.py` builds each reader's prompt from
+the prepared work folder.
 
 The result is the user's scans, unchanged, in one PDF with an invisible searchable text layer,
 plus a `.txt` transcript with a form feed between pages.
@@ -86,7 +92,7 @@ Find out what is in the folder before spending anything:
 
   Check that the JPEG count equals the PDF page count and that a first, middle and last page look
   right. Use `--order name` afterwards: the files are numbered.
-- Count the JPGs and view two or three (the `view` tool shows images). Is it handwriting at all?
+- Count the JPGs and open two or three as images. Is it handwriting at all?
   **Printed or typed pages** do not need readers: run
   `& "<tool>\jpg2pdf.cmd" "<scan folder>"` without `--transcripts` and finish.
 - **Page order.** If the file names are numbered, name order is right. Downloads from
@@ -107,25 +113,26 @@ Find out what is in the folder before spending anything:
 
 ### 2. Tell the user the cost and get a go-ahead
 
-Each scan takes roughly 75,000 tokens (one reader subagent call) when it is a two-page spread at
-microfilm resolution; a single page at microfilm resolution has measured about 66,000 tokens, not
-much less than a spread. Multiply by the scan count and say the total plainly (207 spreads came to
-15.5 million tokens and took about seven minutes of wall time), noting that each scan spawns a
-subagent consuming AI credits/usage on the user's Copilot plan. Mention that the page images are
-sent to the selected model provider (e.g. Anthropic when using Claude Opus) like anything else in
-the session. Ask once, for the scans to be read and the estimated credits together, and wait for a
-yes before any reading. That yes covers the whole run; no test scans are read first.
+Reading spends the user's paid model usage on whichever agent and model they are running. Say how
+many scans will be read, that each scan is sent as page images to the selected model provider
+(for example Anthropic when using Claude), and give the best cost estimate you can for **this**
+agent. Ask once, for the scans to be read and that estimate together, and wait for a yes before
+any reading. That yes covers the whole run; no test scans are read first. Do not invent a price
+for an agent or model that has not been measured.
 
-**Estimate 12-22 AI credits per scan with Sonnet at high effort**, and give it as a range: whole
-runs have measured 11.8, about 16 and 21.8 per scan on different films (December 2026, FamilySearch
-spreads with hints). 100 scans is therefore about 1,200-2,200 credits. Opus costs considerably
-more per scan than Sonnet and has no measured figure here; say so when quoting it.
-
-Where it goes: roughly half is the page images (about 4,900 tokens per section; see step 3), a
-quarter is output, and the rest is re-reading context each turn. Every reader also starts with a
-fixed prompt of about 62,000 tokens. In a large parallel run that prompt is read from cache and
-costs about 2 credits, but readers that start with nothing to share it with pay about 16 credits
-each for it, so a run of only a few scans costs about 25 credits per scan.
+**GitHub Copilot measurements, labeled as such.** On Copilot, each scan took roughly 75,000
+tokens when it was a two-page spread at microfilm resolution; a single page at microfilm
+resolution measured about 66,000 tokens. 207 spreads came to 15.5 million tokens and about seven
+minutes of wall time. Whole Copilot runs in December 2026 used **12-22 AI credits per scan with
+Sonnet at high effort** (11.8, about 16 and 21.8 on different films). 100 scans is therefore about
+1,200-2,200 Copilot credits. Opus costs considerably more per scan than Sonnet and has no
+measured Copilot figure here; say so when quoting it. On Copilot, roughly half the tokens are the
+page images (about 4,900 tokens per section; see step 3), a quarter is output, and the rest is
+re-reading context each turn. Every Copilot reader also starts with a fixed prompt of about
+62,000 tokens. In a large parallel Copilot run that prompt is read from cache and costs about 2
+credits, but readers that start with nothing to share it with pay about 16 credits each for it,
+so a Copilot run of only a few scans costs about 25 credits per scan. Other agents have no
+measured figures in this repository.
 
 ### 3. Prepare the scans
 
@@ -142,7 +149,7 @@ byte-identical duplicates.
 - **Duplicates** (often `name (1).jpg` re-downloads) would become repeated pages. Tell the user and
   let them remove the extras; do not delete their files yourself. Re-run `prepare.py` afterwards.
 - **Layout.** A scan wider than tall is treated as an open book, anything else as a single page.
-  View the sections of one scan with `view`. If lines are cut through the middle of a page, the
+  Open the sections of one scan as images. If lines are cut through the middle of a page, the
   automatic choice was wrong: re-run with `--layout single` or `--layout spread` after deleting
   the work folder's `tiles` directory. Text must be comfortably legible to you in a section; if it
   is not, a reader will not manage either, and the user should know before the run.
@@ -172,19 +179,56 @@ byte-identical duplicates.
 
 ### 4. Read the scans, then check them
 
-Readers are separate subagents, one per scan, each of which reads that scan's sections with `view`
-and returns its transcription in its JSON result. The workflow saves it to
-`<work>\text\<image name>.txt` as each reader finishes; only counts and notes come back to you.
-(Readers used to write the file themselves with `create` and then return a status, which cost
-every reader an extra turn.) Keeping transcripts out of your own context is what lets hundreds of
-scans fit, and saving each file as it arrives means a run that stops at a usage limit resumes
-cleanly where it left off.
+Do not start reading until the user has given the yes from step 2.
+
+Keeping transcripts out of the coordinating agent's context is what lets hundreds of scans fit,
+and saving each file as it arrives means a run that stops at a usage limit resumes cleanly where
+it left off. Each reader writes `<work>\text\<image name>.txt` and returns only a one-line status
+and any unusual note.
 
 Check what is still pending:
 
 ```powershell
 & "<tool>\.venv\Scripts\python.exe" "<skill>\scripts\status.py" "<work folder>"
 ```
+
+Build the reader prompts from the shared rules:
+
+```powershell
+& "<tool>\.venv\Scripts\python.exe" "<skill>\scripts\reader_prompt.py" "<work folder>" --context "<one or two sentences about the material>" --write --for-subagent
+```
+
+Use `--for-self` instead of `--for-subagent` when you will read the scans yourself. The prompts
+are written to `<work>\prompts`. Then follow **one** of the three paths below.
+
+**Path A — agents with subagents.** Launch one reader subagent per pending scan. Give each
+subagent only the matching prompt file and tell it to follow that prompt, write the transcript,
+and return one line. Read the first pending scan on its own. Then run:
+
+```powershell
+& "<tool>\.venv\Scripts\python.exe" "<skill>\scripts\reader_prompt.py" "<work folder>" --check-first
+```
+
+If that fails, stop, look at the scan and the error, tell the user, and start again once the
+cause is clear. If the same scan stops it twice, set that scan aside and continue with the other
+pending pages. After the first scan succeeds, read the rest in waves of at most 20 at a time.
+Do not launch hundreds of readers at once. After each wave, `status.py` shows what is still
+missing; resume only those scans.
+
+**Path B — agents without subagents.** Read the scans yourself, one at a time, in page order.
+For each pending scan, open the prompt in `<work>\prompts`, inspect the listed images, and write
+the transcript to the path named in the prompt. Do not paste the transcription into the
+conversation. After the first scan, run `--check-first` as in Path A and stop if it fails. After
+each scan, continue with the next pending page. If the session is interrupted, run `status.py`
+and resume from the missing transcripts.
+
+**Path C — GitHub Copilot dynamic workflows (optional).** Use this only when the current agent
+is GitHub Copilot and offers `dynamic_workflows_manage` and `run_dynamic_workflow`. The workflow
+still works without the prompt files, using the same transcription rules inline. To keep that
+run on the shared source, generate the prompts with `--return-json` instead of `--for-subagent`
+so each Copilot reader returns JSON and the workflow saves the file. If prompt files from Path A
+or B are already in `<work>\prompts`, regenerate them with `--return-json` before starting the
+workflow.
 
 **Register and run the Copilot Dynamic Workflow:**
 
@@ -243,26 +287,21 @@ read before: pass three `pages` (a typical page, the first scan and one that loo
 them as below, then run the rest. Pilot scans cost about twice as much each (step 2), so do not
 scale the estimate up from their cost.
 
-**Model.** Use the current Claude Opus model (`claude-opus-5.5`, or the latest Opus model ID
-available in Copilot) unless the user asks otherwise. Measured on the same page against a supplied
-transcript: Opus and Fable read it nearly identically (98% agreement); Sonnet was close but got a
-few names and places wrong; Haiku invented plausible names and misread figures, which is the worst
-failure for anyone searching for people, so do not use Haiku here.
-
-**Fallback without Dynamic Workflows.** If dynamic workflows are unavailable in the current
-session, do the same with the `task` tool (`agent_type: "general-purpose"`) in parallel batches of
-about ten: give each subagent the prompt built in `<skill>\assets\transcribe-workflow.js`, specify the Opus
-model at high reasoning effort, and have it write the transcript file itself with `create`
-(here there is no workflow to save it, and the text must not come back into your context). Ask it
-to return one line, not the transcription.
+**Model.** Use a strong vision-capable model unless the user asks otherwise. On GitHub Copilot
+the measured default was the current Claude Opus model (`claude-opus-5.5`, or the latest Opus
+model ID available there). Measured on the same page against a supplied transcript: Opus and
+Fable read it nearly identically (98% agreement); Sonnet was close but got a few names and places
+wrong; Haiku invented plausible names and misread figures, which is the worst failure for anyone
+searching for people, so do not use Haiku here. If the chosen model is not available, stop and
+ask; do not silently substitute another model.
 
 **Check the run before building the PDF.** `status.py "<work folder>"` shows what is missing, blank
-or suspiciously short; look at those scans. Then read a few transcripts with `view`, including a
-hard page and one with figures, and compare their names and figures with the images. If the user
-has a transcript of any page, score against it with `<skill>\scripts\score.py` and look at where they disagree,
+or suspiciously short; look at those scans. Then open a few transcripts and their images,
+including a hard page and one with figures, and compare their names and figures with the images.
+If the user has a transcript of any page, score against it with `<skill>\scripts\score.py` and look at where they disagree,
 because supplied transcripts have their own errors. If misreadings are widespread, tell the user
 before going on.
-Run the workflow again (omitting `pages`/`scans` picks up only missing transcripts) to fill gaps.
+Resume the same reading path (only missing transcripts) to fill gaps.
 Read the readers' notes: they flag damaged, covered or washed-out areas, which the user will want
 to know about.
 
@@ -294,11 +333,20 @@ It costs about as much as the first pass again, so quote that and get a yes.
    between the two spellings.)
 4. **Recreate the sections** with `prepare.py` if they were deleted. Scans first cut by an older
    version may come back with more of a dark page's top or foot than the readers saw.
-5. **Pilot three scans, then the rest**, with Copilot Dynamic Workflows:
-   - Author `check-transcripts-against-edition` from `<skill>\assets\check-workflow.js` via
+5. **Pilot three scans, then the rest.** Get a yes for this second pass first. Build the check
+   prompts from the shared rules:
+   ```powershell
+   & "<tool>\.venv\Scripts\python.exe" "<skill>\scripts\reader_prompt.py" "<work folder>" --mode check --context "<as in step 4>" --edition "<what the edition is and its quirks>" --write --for-subagent
+   ```
+   Use `--for-self` when you will check the scans yourself, or `--return-json` for the optional
+   Copilot workflow. Then follow the same Path A, B or C as in step 4, writing corrected
+   transcripts to `<work>\text2` and leaving the first pass in `text` so the change can be
+   measured. Pending scans are those with a file in `<work>\printed` and no file yet in
+   `<work>\text2` (`match_edition.py "<work>" "<edition .txt>" --pending`).
+   - **Path C only — GitHub Copilot dynamic workflows.** Author
+     `check-transcripts-against-edition` from `<skill>\assets\check-workflow.js` via
      `dynamic_workflows_manage` (`operation: "guide"` if not already called in this session, then
-     `operation: "author"`).
-   - Run it via `run_dynamic_workflow` with `args`:
+     `operation: "author"`). Run it via `run_dynamic_workflow` with `args`:
      ```json
      {
        "work": "C:\\path\\to\\work-folder",
@@ -308,14 +356,12 @@ It costs about as much as the first pass again, so quote that and get a yes.
        "pages": [1, 50, 100]
      }
      ```
-     Omit `pages` (and `scans`) for the full run to process all matched scans that do not yet have
-     a file in `<work>\text2` (or pass `scans` from `match_edition.py "<work>" "<edition .txt>" --pending`).
-     `reasoningEffort` works as in step 4 and defaults to `"high"`.
-   - Corrected transcripts are saved to `<work>\text2` (readers return them, the workflow writes
-     them), leaving the first pass in `text` so the
-     change can be measured. They treat the image as the authority: the edition wins when the image
-     agrees or cannot decide, the image wins when it clearly differs, and nothing is copied in that
-     is not visible on the page. Compare a pilot scan's `text` and `text2` before the full run.
+     Omit `pages` (and `scans`) for the full run. `reasoningEffort` works as in step 4 and
+     defaults to `"high"`. On this path, readers return the corrected transcripts and the
+     workflow writes them.
+   - The image remains the authority: the edition wins when the image agrees or cannot decide,
+     the image wins when it clearly differs, and nothing is copied in that is not visible on the
+     page. Compare a pilot scan's `text` and `text2` before the full run.
    - `<skill>\scripts\crosscheck.py` gives a free preview of what the edition would change, as a spreadsheet of each
      `[?]` word beside the edition's word; useful when the user is deciding whether to pay for this.
 6. **Assemble and check names:**
@@ -339,8 +385,8 @@ Build from `text-final` in the next step when this pass was run.
 
 Use the same `--order` as in step 3, and `<work folder>\text-final` in place of `text` after a
 second pass. The PDF and `.txt` are written into the scan folder, named after it (`-o` chooses
-another place). This takes a few seconds per scan, so run it with a longer `initial_wait` or
-`mode: "async"` in `powershell` for large folders. The tool refuses to replace an existing PDF:
+another place). This takes a few seconds per scan, so allow enough time for large folders. The
+tool refuses to replace an existing PDF:
 add `--force` only when the existing one came from an earlier run of this process or the user
 agrees to replace it.
 
