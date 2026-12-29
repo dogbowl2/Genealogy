@@ -239,8 +239,8 @@ to know about.
 
 ### 5. Optional second pass against a printed edition
 
-Many court, parish, deed and probate books have a published transcription. If one exists it is
-the biggest accuracy gain available, so ask the user whether they have one (or a searchable PDF
+Many court, parish, deed and probate books have a published transcription. If one exists,
+checking against it is well worth offering, so ask the user whether they have one (or a searchable PDF
 or scans of one) before calling the first pass final. On a 207-scan order book this pass settled
 531 of 576 uncertain readings and corrected about 1,600 words, including names the first reader
 had shown no doubt about ("Pinyear" for "Puryear"). The count of `[?]` marks understates the

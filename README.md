@@ -20,9 +20,63 @@ There are three pieces. Which you need depends on what you have:
   lists the pages worth reading. You choose the pages; the AI reads only those. Every page goes into
   one searchable PDF: the AI's text where it read, FamilySearch's text elsewhere.
 
-Why use AI at all? Ordinary text recognition reads print well and handwriting badly. On one page of an
-18th-century court order book, JpgToSearchablePdf alone found 30% of the words; an AI model reading
-the same page found 90%.
+## Accuracy
+
+On the handwritten county books we measured, the new AI reading showed one surname, correctly
+spelled, **57% more often** than the computer transcripts that came with the scans, and never less
+often on any scan. That measures finding a name; it is not an overall accuracy score.
+
+| Same 232 handwritten scans | Transcripts that came with the scans | New AI reading |
+|---|---|---|
+| Times the surname appears, spelled exactly | 274 | **429** |
+| Scans where an exact search finds it | 162 | **187** |
+
+So on 25 scans, an exact search of the transcripts that came with them finds nothing. We checked one
+new find on each of those 25 against the image, and all 25 were really there.
+
+### How it was measured
+
+**Against FamilySearch's computer transcripts.** The scans come from four Virginia county books of
+1788-1829, read by Claude Sonnet at high effort. Names split at a line end were joined before counting.
+
+| Book | Scans | Transcripts that came with the scans | New AI reading |
+|---|---|---|---|
+| Will book | 65 | 42 | 86 |
+| Will book | 40 | 60 | 92 |
+| Will book | 49 | 61 | 83 |
+| Court order book | 78 | 111 | 168 |
+
+**Against ordinary text recognition.** On one page of an 18th-century court order book, scored against
+a transcript we were given, JpgToSearchablePdf alone found 30% of the words and Claude Opus found 90%.
+Most of the remaining disagreement was errors in that transcript.
+
+**A second pass against a printed edition.** If a book has a published transcription, the handwriting
+skill can check its reading against it. On a 207-scan order book this settled 531 of 576 uncertain
+readings and corrected about 1,600 words, including names the first reading had shown no doubt about.
+On the 202 scans that had both passes, 98.9% of about 130,800 words were unchanged. That shows how
+much the two passes agree, not how accurate either is.
+
+**Print.** On generated test pages, the text recognition in JpgToSearchablePdf (RapidOCR) found 97.8%
+of the words; the one built into Windows found 70.8%. This says nothing about handwriting.
+
+### What these figures do not show
+
+- **No overall accuracy.** Nobody has transcribed the 232 scans by hand, so there is no percentage of
+  words right to give.
+- **One surname, one county, one period of handwriting.** Other records may do better or worse.
+- **Mostly scans already thought to have the name.** Most were chosen because the transcript that came
+  with them suggested it, so this says nothing about names missed on scans that were not chosen.
+- **Not a blind contest.** The AI was given the existing transcript as a hint and told to keep the
+  surname as written. It improved on that transcript; it did not start from nothing.
+- **Exact spelling only.** The existing transcript often had a near miss, with the first letter or the
+  vowels wrong. A search that allows for misspellings, such as genealogy-film-processor's, can still
+  catch those.
+- **A limited check.** An AI assistant did the 25-scan image check, one occurrence per scan. The other
+  extra occurrences were not checked one by one.
+- **The AI still misreads names and figures.** Use the text to find things, and check the image before
+  you cite it.
+- **Finding the page is not the same as marking the spot.** In that check the first highlight was on
+  the wrong line on 2 of the 25 scans, one of them a two-column index page.
 
 ## What you need
 
@@ -148,7 +202,8 @@ Your own scans may fall outside this range. Prices and models change.
 - **Names are the hard part.** The AI misreads some names, places and figures, sometimes without
   marking any doubt. `[?]` in the text file marks readings it was unsure of. Always check the image
   before you rely on a reading, and do not take a failed search as proof that a name is absent.
-- **A search hit on handwriting lands on or near the right line,** not necessarily on the exact word.
+- **A search hit on handwriting usually lands on or near the right line,** not necessarily on the exact
+  word, and sometimes on the wrong line.
 - **genealogy-film-processor can miss pages.** It searches FamilySearch's rough transcripts, and a
   name misread beyond recognition there is not found. If the film has an index, check it too.
 - Pages scanned upside down are not turned over.
