@@ -43,7 +43,7 @@ These pieces help an agent look for records that are already online. They work w
 
 **Evidence checks.** `claims.py` keeps each claim with the exact words of its source and checks that those words are in the transcript. It understands this repository's transcripts: a form feed between pages, `[?]` after an uncertain word, `[blank]`, and also `[illegible]` and `[struck through: ...]`. `same_person.py` scores two records. A matching name is not an identity. An unsure reading gives no points.
 
-**Family trees.** Never open a `.ged` file yourself. `tree_file.py` checks, searches and compares it, and living people stay hidden. `living.py` holds the living-person rule and can scan files you want to share.
+**Family trees.** Never open a `.ged` file yourself. `tree_file.py` checks, searches and compares it, and living people stay hidden. `check` also runs extra GEDCOM checks the vendored validator does not cover: tag structure, repeated events and links, link reciprocity, burial order, disconnected people, events after death, softer chronology warnings, and broader duplicate candidates. `living.py` holds the living-person rule and can scan files you want to share.
 
 API keys must come from the user's environment or a git-ignored `.env`. This repository includes no secrets.
 

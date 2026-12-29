@@ -7,7 +7,7 @@ under tools/open-genealogy-kit/. This wrapper runs it with three limits: no netw
 tokens in your shell, and living people stay hidden.
 
   python tools/tree_file.py status                              is the program here?
-  python tools/tree_file.py check family.ged                    impossible dates, broken links, people without a source
+  python tools/tree_file.py check family.ged                    impossible dates, broken links, and the extra checks in tree_checks.py
   python tools/tree_file.py find family.ged "Lincoln"           people by name, by sound, by place or by year
   python tools/tree_file.py line family.ged @I1@                ancestors (--direction descendants, or both)
   python tools/tree_file.py gaps family.ged @I1@                where the line stops, the closest generation first
@@ -70,6 +70,13 @@ WORDS = {
     "broken_fams_xref": "Somebody names a family that is not in the file", "broken_famc_xref": "Somebody names a family that is not in the file",
     "no_records": "This may not be a tree file", "parse_warning": "A part of the file could not be read",
     "duplicate_candidate": "Maybe the same person twice", "missing_vital_dates": "No birth and no death", "unsourced_individual": "No source",
+    "numeric_tag": "A tag is a number", "misplaced_subtag": "A subtag is at the wrong level", "bad_cont_conc": "CONT or CONC is nested wrongly",
+    "repeated_event": "An event or sex is repeated", "repeated_link": "A family link is repeated", "link_not_reciprocal": "A family link is not matched on both sides",
+    "child_in_several_families": "A child belongs to more than one family", "burial_before_death": "Buried before death",
+    "burial_long_after_death": "Buried long after death", "connected_components": "The tree is not one connected family",
+    "isolated_person": "A person is not linked to the main family", "detached_cluster": "A group is detached from the main family",
+    "event_after_death": "An event is after death", "long_lifespan": "Lived more than 105 years", "young_marriage": "Married under 14",
+    "young_parent": "A parent was young", "old_parent": "A parent was old", "possible_duplicate": "Maybe the same person twice",
 }
 
 
@@ -195,12 +202,27 @@ def work(command: str, rest: list[str]) -> int:
         except (ValueError, KeyError, TypeError):
             pass
         raise TreeError(said or "The program stopped without a word.")
-    if command == "check" and ours.json:
-        print(json.dumps(all_issues(program_home(), [COMMANDS[command], *args], done.stdout), indent=2, ensure_ascii=False))
-    elif command == "check":
-        parsed = run(program_home(), ["parse", trees[0]])
-        print(summary(all_issues(program_home(), [COMMANDS[command], *args], done.stdout), names_of(parsed.stdout) if parsed.returncode == 0 else {}, Path(trees[0]).name, max(1, ours.most)))
-        print("\nPeople who may be living are hidden.")
+    if command == "check":
+        found = all_issues(program_home(), [COMMANDS[command], *args], done.stdout)
+        year = None
+        for index, given in enumerate(rest):
+            if given == "--reference-year" and index + 1 < len(rest) and rest[index + 1].isdigit():
+                year = int(rest[index + 1])
+            elif given.startswith("--reference-year=") and given.split("=", 1)[1].isdigit():
+                year = int(given.split("=", 1)[1])
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from tree_checks import check_file
+        extra = check_file(Path(trees[0]), year, found["issues"])
+        found["issues"].extend(extra)
+        found["summary"]["errors"] = sum(1 for item in found["issues"] if item["severity"] == "error")
+        found["summary"]["warnings"] = sum(1 for item in found["issues"] if item["severity"] == "warning")
+        found["ok"] = found["summary"]["errors"] == 0
+        if ours.json:
+            print(json.dumps(found, indent=2, ensure_ascii=False))
+        else:
+            parsed = run(program_home(), ["parse", trees[0]])
+            print(summary(found, names_of(parsed.stdout) if parsed.returncode == 0 else {}, Path(trees[0]).name, max(1, ours.most)))
+            print("\nPeople who may be living are hidden.")
     else:
         print(done.stdout, end="")
     return 0

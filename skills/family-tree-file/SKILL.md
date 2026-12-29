@@ -12,7 +12,7 @@ The program that reads the tree is vendored in `tools/open-genealogy-kit/` (open
 
 ```text
 python tools/tree_file.py status                              # is the program here?
-python tools/tree_file.py check family.ged                    # mistakes, the worst first
+python tools/tree_file.py check family.ged                    # mistakes, the worst first, including the extra checks below
 python tools/tree_file.py find family.ged "Lincoln"           # people by name, sound, place or year
 python tools/tree_file.py gaps family.ged @I1@                # where the line of this person stops
 python tools/tree_file.py line family.ged @I1@ --direction descendants
@@ -22,6 +22,17 @@ python tools/tree_file.py scan FOLDER                         # addresses, numbe
 ```
 
 `tools/living.py` holds the living-person rule and a scan that finds names of living people in files you want to share. Keep the private list outside Git (`.genealogy-private/`).
+
+`check` also runs `tools/tree_checks.py`. The vendored validator does not cover these. They stay read-only, and living or private people stay hidden: no name, date, place or raw line of a hidden person is printed, and hidden people are left out of duplicate detection.
+
+1. **Tag structure.** A numeric tag, `PAGE`/`QUAY`/`DATE`/`PLAC` at level 1 except where GEDCOM allows them (`HEAD.DATE`, `HEAD.PLAC`), and `CONT`/`CONC` that is not nested under the line it continues.
+2. **Repeated events and links.** More than one `BIRT`, `DEAT`, `BURI`, `CHR` or `SEX` on a person, more than one `MARR` in a family, and repeated `CHIL`/`FAMC`/`FAMS`. Repeated events are warnings, because an alternate event can be real.
+3. **Link reciprocity.** `FAMC`/`FAMS` not matched by the family's `CHIL`/`HUSB`/`WIFE`, and the reverse. A child in more than one family is a warning.
+4. **Burial order.** Burial before death, and burial more than a year after death.
+5. **Disconnected people.** Connected groups are counted. Isolated people and detached groups are listed. The largest group is the main one.
+6. **Events after death.** Residence, census, occupation and similar events more than a year after death. Probate, wills and burial are ignored.
+7. **Softer chronology.** Lifespan over 105 years up to the kit's 120, mother under 13 or over 52, father over 75, marriage under 14. The kit's stricter limits stay errors. Adoptive and similar links are not judged by age. A date range (`BEF`, `AFT`, `ABT`, `BET`) is flagged only when no reading is possible.
+8. **Broader duplicates.** The same normalized name with birth within about 5 years or death within about 3, or a shared spouse or shared parents, including people with no birth year.
 
 ## How to work
 
