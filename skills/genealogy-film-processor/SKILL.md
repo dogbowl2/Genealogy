@@ -219,6 +219,10 @@ preparation and readers entirely. Never infer consent to read everything.
 Follow step 4 of the handwriting skill: Path A if you have subagents, Path B if
 you do not, or Path C only when this session is GitHub Copilot with dynamic
 workflows. Do not invent a new workflow. Check `status.py "$readers" --pending`.
+Readers get that skill's old-handwriting notes and its ban on generative
+upscaling, restoration, inpainting or retouching of scans. Leave the user's
+scans and the prepared sections as they are, apart from ordinary cropping,
+rotating, straightening or contrast.
 Read the **frozen** `film.json` profile's `reader` settings. The example's
 settings are `claude-sonnet-5.6`, `high`, `concurrency: 20`,
 `fallback_requires_approval: true`. Before reading check the current agent's
@@ -270,7 +274,11 @@ investigate missing, blank or short results against the original. Then open a fe
 pages, including a surname hit, a difficult page and one with figures, and compare their
 names and figures with the images. Tell the user what you checked and any misreadings;
 if they are widespread, stop and discuss before building. Back up suspect files and get
-permission before paying to read a page again.
+permission before paying to read a page again. A disputed name or figure may
+optionally get the handwriting skill's fresh second reading. That second reader
+must not see the first transcript, the machine hint, or any expected name,
+including the profile surname. The first-pass `handoff` context still names
+that surname exactly as the CLI writes it.
 
 **Optional pilot.** Run one only when the user asks. Suggest it, without requiring it,
 when the reader model or effort is new or the material is unlike anything read before.
@@ -383,11 +391,14 @@ reports one. **Ask before deleting even the tiles.** Keep all raw text, hints, n
 manifest and PDF inputs for rebuilding.
 
 Readers follow the handwriting skill's reading paths and its
-`assets/transcription-rules.md`. They mark unread
+`assets/transcription-rules.md`, including the old-handwriting notes and the
+rule against generative retouching of scans. They mark unread
 writing with `[illegible]` and readable struck-through text with
 `[struck through: ...]`, and still use `[?]` for uncertain readings. Those
 markers stay in the delivered `.txt`. Search and page-count checks do not treat
-them as a failed transcript.
+them as a failed transcript. An optional fresh second reading of a disputed
+name or figure follows the handwriting skill and must not be shown the first
+reading or any expected name.
 
 ## 5. Deliver the finished pair
 

@@ -19,6 +19,41 @@ those prompt files were not generated first.
 - Do not repeat lines that appear in two overlapping sections.
 - Give a single best reading of every word.
 
+## Old handwriting
+
+These notes help recognise letter forms on the page. They do not change the
+diplomatic rules: keep spelling, capitalisation and abbreviations as written.
+Do not expand, modernise or annotate.
+
+- Long s. Inside a word, s is often a tall stroke that looks like f, sometimes
+  with a short tick on the left. It is s. Write ordinary s so the transcript
+  stays searchable. A final s is usually the short form. Two long s letters
+  are ss.
+- Doubled ff. At the start of a word or name, ff often stands for a capital F
+  (ffrancis). Read it as that capital. Keep the letters as written.
+- Raised letters and ye. A letter written above the line usually marks an
+  abbreviation (ye, yt, wm). The y in ye, yt, ym and yn is often a thorn, so
+  those forms are the words the, that, them and then. Keep the abbreviation
+  as written.
+- Months. 7ber, 8ber, 9ber and Xber are September, October, November and
+  December. Keep the form on the page.
+- Capitals. I, J and T are easy to mix: T has a full crossbar; I and J often
+  share one form. L and S can both be tall curves. F and T both have a top
+  bar; F usually has a second bar lower down. Choose the letter the strokes
+  support.
+- Minims. i, n, m and u are built from short upright strokes. Count them: i
+  has one, n and u have two, m has three. u is usually rounded at the bottom.
+- Figures. 1 and 7, 4 and 9, and 5 and 6 are often close. Read the strokes.
+
+## Images
+
+Read the section images as `prepare.py` wrote them. Do not upscale, restore,
+inpaint or retouch a scan or section with generative tools: those can invent
+strokes and digits. Cropping, rotating, straightening and contrast adjustments
+are allowed when they leave the writing itself unchanged. `prepare.py` already
+crops each scan into overlapping sections and leaves empty film border out.
+Do not replace those sections with generated images.
+
 ## Markers
 
 - `[?]` directly after a word marks an uncertain reading. Put it after a name

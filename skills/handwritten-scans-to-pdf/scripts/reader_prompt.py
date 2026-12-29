@@ -6,9 +6,11 @@ Usage:
                             [--write] [--check-first]
                             [--for-subagent | --for-self | --return-json]
 
-The transcription rules live in assets/transcription-rules.md. This script turns
-those rules and the scan's own paths into the prompt a reader follows, so the
-generic reading paths and any later change stay in one place.
+The transcription rules live in assets/transcription-rules.md, including the
+short old-handwriting notes and the ban on generative retouching of scans.
+This script turns those rules and the scan's own paths into the prompt a
+reader follows, so the generic reading paths and any later change stay in one
+place.
 
 --write saves each prompt under <work>/prompts (transcribe) or <work>/prompts2
 (check). --pending prints JSON for scans that still need a transcript.
@@ -102,6 +104,18 @@ def layout_block(entry: dict, mode: str) -> str:
     )
 
 
+HANDWRITING = """Old handwriting (recognition only; keep spelling and abbreviations as written; do not expand, modernise or annotate):
+- Long s: a tall stroke like f, sometimes with a short left tick, is s. Write ordinary s. Two long s letters are ss.
+- Doubled ff at the start of a word or name often stands for capital F (ffrancis). Read it as that capital. Keep the letters as written.
+- Raised letters usually mark an abbreviation (ye, yt, wm). ye, yt, ym and yn are often thorn forms of the, that, them and then. Keep the abbreviation as written.
+- 7ber, 8ber, 9ber and Xber are September, October, November and December. Keep the form on the page.
+- Capitals: T has a full crossbar; I and J often share one form. L and S can both be tall curves. F and T both have a top bar; F usually has a second bar lower down.
+- Count minims: i has one, n and u have two, m has three. u is usually rounded at the bottom.
+- Figures 1/7, 4/9 and 5/6 are often close. Read the strokes."""
+
+IMAGES = """Read the section images as they are. Do not upscale, restore, inpaint or retouch them with generative tools: those can invent strokes and digits. Cropping, rotating, straightening and contrast adjustments are allowed when they leave the writing itself unchanged. Do not replace a section with a generated image."""
+
+
 def hint_block(work: str, entry: dict) -> str:
     if not entry.get("hint"):
         return ""
@@ -152,6 +166,10 @@ def transcribe_prompt(work: str, entry: dict, context: str, writer: str) -> str:
 About the material: {context}
 A few scans may be title cards, indexes, film leaders or blank.
 
+{HANDWRITING}
+
+{IMAGES}
+
 Open and inspect these image files with your image-viewing capability, in this order:
 {tile_list(work, entry)}
 
@@ -176,6 +194,10 @@ def check_prompt(work: str, entry: dict, context: str, edition: str, writer: str
     return f"""Produce the most accurate transcription you can of one scan of handwriting. You have three sources.
 
 About the material: {context}
+
+{HANDWRITING}
+
+{IMAGES}
 
 1. The page images, which are the authority. Open and inspect these image files with your image-viewing capability, in this order:
 {tile_list(work, entry)}
