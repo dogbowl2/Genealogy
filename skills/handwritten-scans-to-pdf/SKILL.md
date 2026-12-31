@@ -341,7 +341,7 @@ Many court, parish, deed and probate books have a published transcription. If on
 checking against it is well worth offering, so ask the user whether they have one (or a searchable PDF
 or scans of one) before calling the first pass final. On a 207-scan order book this pass settled
 531 of 576 uncertain readings and corrected about 1,600 words, including names the first reader
-had shown no doubt about ("Pinyear" for "Puryear"). The count of `[?]` marks understates the
+had shown no doubt about ("Covenhurt" for "Covenhart", with the real name changed). The count of `[?]` marks understates the
 first pass's errors; say so when reporting a first pass on its own.
 
 It costs about as much as the first pass again, so quote that and get a yes.
@@ -403,7 +403,7 @@ It costs about as much as the first pass again, so quote that and get a yes.
    with each other on recurring names, and a name spelled two ways is found by only half of a
    search. Ignore ordinary word pairs; for real name variants, ask the user which spelling to
    keep (the edition's index is the usual tiebreaker) and apply it with `--replace OLD=NEW`.
-  `--replace` matches whole words or phrases only, so `Pinyear` does not change `Pinyearson`.
+  `--replace` matches whole words or phrases only, so `Covenhurt` does not change `Covenhurtson`.
 
 Build from `text-final` in the next step when this pass was run.
 

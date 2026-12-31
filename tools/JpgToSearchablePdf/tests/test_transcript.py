@@ -272,10 +272,10 @@ class ApplyRunningTextTests(unittest.TestCase):
     def test_a_word_the_engine_missed_goes_between_its_neighbours(self):
         engine = RecognizedLine([RecognizedWord("Robcrt", 100, 100, 100, 40), RecognizedWord("Senr", 500, 100, 100, 40)])
         padding = [word_line(" ".join(LEFT_PAGE), 100, 300 + 100 * row, word_width=40, gap=10) for row in range(3)]
-        text = "Robert Puryear Senr " + " ".join(" ".join(LEFT_PAGE) for _ in range(3))
+        text = "Robert Covenhart Senr " + " ".join(" ".join(LEFT_PAGE) for _ in range(3))
         result = apply_transcript(RecognizedPage(2000, 2400, [engine] + padding), Transcript([[text]]))
         line = result.lines[0]
-        self.assertEqual(["Robert", "Puryear", "Senr"], [word.text for word in line.words])
+        self.assertEqual(["Robert", "Covenhart", "Senr"], [word.text for word in line.words])
         self.assertGreaterEqual(line.words[1].x, 200)
         self.assertLessEqual(line.words[1].x + line.words[1].width, 500)
         self.assertEqual(100, line.words[1].y)
@@ -283,10 +283,10 @@ class ApplyRunningTextTests(unittest.TestCase):
     def test_words_squeezed_out_by_their_neighbours_spread_the_line_instead(self):
         engine = RecognizedLine([RecognizedWord("Robcrt", 100, 100, 100, 40), RecognizedWord("Senr", 201, 100, 100, 40)])
         padding = [word_line(" ".join(LEFT_PAGE), 100, 300 + 100 * row, word_width=40, gap=10) for row in range(3)]
-        text = "Robert Puryear the Elder Senr " + " ".join(" ".join(LEFT_PAGE) for _ in range(3))
+        text = "Robert Covenhart the Elder Senr " + " ".join(" ".join(LEFT_PAGE) for _ in range(3))
         result = apply_transcript(RecognizedPage(2000, 2400, [engine] + padding), Transcript([[text]]))
         first = result.lines[0].words
-        self.assertEqual(["Robert", "Puryear", "the", "Elder", "Senr"], [word.text for word in first])
+        self.assertEqual(["Robert", "Covenhart", "the", "Elder", "Senr"], [word.text for word in first])
         self.assertTrue(all(word.width > 5 for word in first))
         self.assertTrue(all(a.x + a.width <= b.x + 1e-6 for a, b in zip(first, first[1:])))
         self.assertAlmostEqual(301, first[-1].x + first[-1].width)
