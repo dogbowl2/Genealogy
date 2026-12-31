@@ -81,9 +81,37 @@ new find on each of those 25 against the image, and all 25 were really there.
 | Will book | 49 | 61 | 83 |
 | Court order book | 78 | 111 | 168 |
 
-**Against ordinary text recognition.** On one page of an 18th-century court order book, scored against
-a transcript we were given, JpgToSearchablePdf alone found 30% of the words and Claude Opus found 90%.
-Most of the remaining disagreement was errors in that transcript.
+**In nine more books.** After each of nine other books from the same county was read, a surname search
+that allows for some misspellings was run on both texts. These figures can't be added to the exact counts
+above.
+
+| Books | Scans read | Scans where only the new AI reading showed the surname |
+|---|---|---|
+| Six court order books | 534 | 62 |
+| Three deed books | 261 | 6 |
+| **Total** | **795** | **68** |
+
+One order book accounts for 35 of the 68. Some of these scans were read because the book's index, or an
+earlier look at the image, had already shown the name, so the AI reading did not discover all 68. The
+entries on 45 of them are recorded as checked against the image. For eight of the nine books, our notes
+record no scan where only the existing transcript really had the surname; the ninth book's notes don't say.
+
+**Against the images.** In one deed book, 22 of the 105 scans read were compared with the images, and no
+misread names, dates or figures were found. In one order book, more than 50 entries with the surname were
+compared, and ten misreadings were found and corrected.
+
+**Against ordinary text recognition.** One page of an 18th-century court order book was scored against a
+transcript we were given:
+
+| Read by | Words found |
+|---|---|
+| JpgToSearchablePdf alone (RapidOCR) | 30% |
+| Claude Haiku | 87% |
+| Claude Opus | 90% |
+| Claude Sonnet | 91% |
+
+Most of Opus's remaining disagreement was errors in that transcript. One page is too little to rank the
+models, but Haiku also invented names, so we don't use it.
 
 **A second pass against a printed edition.** If a book has a published transcription, the handwriting
 skill can check its reading against it. On a 207-scan order book this settled 531 of 576 uncertain
@@ -91,14 +119,27 @@ readings and corrected about 1,600 words, including names the first reading had 
 On the 202 scans that had both passes, 98.9% of about 130,800 words were unchanged. That shows how
 much the two passes agree, not how accurate either is.
 
+On those 202 scans, the surname spelled exactly went from 68 times to 84, and from 34 scans to 50. The
+second pass had the printed edition as a guide, so this shows what cross-checking adds. It also shows that
+a single reading of an older hand can miss names.
+
 **Print.** On generated test pages, the text recognition in JpgToSearchablePdf (RapidOCR) found 97.8%
 of the words; the one built into Windows found 70.8%. This says nothing about handwriting.
 
+### Fixes that came from checking
+
+- **Dark page edges.** Early versions could cut off the shadowed foot of a page before it was read. In one
+  book that had lost 95 lines, with the surname on 4 scans. The handwriting skill now keeps the dark top
+  and foot.
+- **Names split at a line end.** A PDF search misses a name written half on one line and half on the next.
+  The film skill now rejoins them in the PDF text. In one book, an exact search then found the surname on
+  32 scans instead of 31.
+
 ### What these figures do not show
 
-- **No overall accuracy.** Nobody has transcribed the 232 scans by hand, so there is no percentage of
+- **No overall accuracy.** Nobody has transcribed these scans by hand, so there is no percentage of
   words right to give.
-- **One surname, one county, one period of handwriting.** Other records may do better or worse.
+- **One surname, mostly one county and one period of handwriting.** Other records may do better or worse.
 - **Mostly scans already thought to have the name.** Most were chosen because the transcript that came
   with them suggested it, so this says nothing about names missed on scans that were not chosen.
 - **Not a blind contest.** The AI was given the existing transcript as a hint and told to keep the
@@ -106,8 +147,8 @@ of the words; the one built into Windows found 70.8%. This says nothing about ha
 - **Exact spelling only.** The existing transcript often had a near miss, with the first letter or the
   vowels wrong. A search that allows for misspellings, such as genealogy-film-processor's, can still
   catch those.
-- **A limited check.** An AI assistant did the 25-scan image check, one occurrence per scan. The other
-  extra occurrences were not checked one by one.
+- **Limited checks.** An AI assistant did the image checks. The 25-scan check covered one occurrence per
+  scan; the other extra occurrences were not checked one by one.
 - **The AI still misreads names and figures.** Use the text to find things, and check the image before
   you cite it.
 - **Finding the page is not the same as marking the spot.** In that check the first highlight was on
